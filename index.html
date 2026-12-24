@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pearl ERP Solutions | Custom ERP and cost accounting for factories</title>
+<meta name="description" content="Custom ERP solution for factories. Pearl ERP One works out the ground cost of every kilo you make: material, scrap, wages, electricity and rent. Then you can set a selling price that covers it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pearlerpsolutions.github.io/">
+<meta name="theme-color" content="#16202e">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pearl ERP Solutions">
+<meta property="og:title" content="Pearl ERP Solutions | Custom ERP and cost accounting for factories"><meta property="og:description" content="Custom ERP solution for factories. Pearl ERP One works out the ground cost of every kilo you make: material, scrap, wages, electricity and rent. Then you can set a selling price that covers it.">
+<meta property="og:url" content="https://pearlerpsolutions.github.io/"><meta property="og:image" content="https://pearlerpsolutions.github.io/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pearl ERP Solutions. Know what each kilo really costs you.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pearlerpsolutions.github.io/#org", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "logo": "https://pearlerpsolutions.github.io/img/icon-512.png", "email": "pearlnonwovens@gmail.com", "telephone": "+917252020252"}, {"@type": "WebSite", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}, "inLanguage": ["en", "hi", "mr", "gu", "bn", "ta", "ur", "ar"]}, {"@type": "SoftwareApplication", "name": "Pearl ERP One", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "url": "https://pearlerpsolutions.github.io/", "description": "Custom ERP solution for factories. Pearl ERP One works out the ground cost of every kilo you make: material, scrap, wages, electricity and rent. Then you can set a selling price that covers it.", "image": "https://pearlerpsolutions.github.io/img/share.jpg", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}]}</script>
+<link rel="icon" href="logo-plate.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek.woff2" as="font" type="font/woff2" crossorigin>
+<script src="lang/region.js"></script>
+<style>
+/* Colours come from the logo: navy plate, silver-white letters, teal ERP, blue One tag. The page keeps one look in light and dark. */
+/* Indian-script and Arabic fonts hold only the letters used in lang/*.js. New words in those files need the fonts cut again, or they fall back to a system font. */
+@font-face{font-family:Anek;src:url(fonts/anek.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Anek;src:url(fonts/anek-rupee.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:Anek;src:url(fonts/deva.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0900-097F}
+@font-face{font-family:Anek;src:url(fonts/gujr.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0A80-0AFF}
+@font-face{font-family:Anek;src:url(fonts/beng.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0980-09FF}
+@font-face{font-family:Anek;src:url(fonts/taml.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0B80-0BFF}
+@font-face{font-family:Anek;src:url(fonts/arab.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:only light;--navy:#16202e;--deep:#0e1621;--ink:#1a2433;--soft:#4c596b;--nacre:#f5f1f3;--line:#dcd6dc;--teal:#5cbdb5;--blue:#2c5cf0;--tag:20px 4px 20px 4px;--hl:1.04;--ui:Manrope,Anek,system-ui,sans-serif}
+:root:not([lang=en]){--hl:1.24}:root[dir=rtl]{--hl:1.4;--tag:4px 20px 4px 20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}html.wait body{visibility:hidden}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.55 Anek,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:700;font-stretch:108%;line-height:var(--hl);letter-spacing:-.012em;text-wrap:balance}:root:not([lang=en]) :is(h1,h2,h3){letter-spacing:0}
+h2{font-size:clamp(32px,4.6vw,56px)}:root:not([lang=en]) h2{font-size:clamp(28px,3.9vw,48px)}:root[lang=ta] h2{font-size:clamp(22px,3vw,38px)}:root[lang=ta] #keep h2{font-size:clamp(20px,2.4vw,32px)!important}:root[lang=ta] h3{font-size:clamp(20px,2.1vw,28px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}img{display:block;max-width:100%;height:auto}a{color:inherit}button{font-family:inherit}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}.in{max-width:1240px;margin:0 auto}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 60px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}.lead p{color:var(--soft);font-size:18px}
+.cta{display:inline-flex;align-items:center;min-height:50px;padding:10px 26px;border-radius:var(--tag);background:var(--blue);color:#fff;font-weight:650;font-size:17px;line-height:1.25;text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.cta:hover{background:#1f49cf}:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+svg{direction:ltr}
+@media(max-width:760px){.lead{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.rib{background:#eceaf0;color:var(--ink);padding:12px max(5vw,20px)}.rib[hidden]{display:none}
+.rib div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.rib p{flex:1 1 300px;max-width:none;line-height:1.4}.rib select{min-height:44px;padding:6px 12px;border:1px solid #a9b0bd;border-radius:8px;background:#fff;color:var(--ink);font:600 16px Anek,system-ui,sans-serif}
+.rib .cta{min-height:44px;padding:6px 20px;font-size:16px}.x{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%}.x:hover{background:rgba(90,100,120,.16)}
+@media(max-width:560px){.rib p{flex-basis:calc(100% - 60px);order:-2}.rib .x{order:-1}.rib select{flex:1}}
+</style>
+<aside class="rib" id="rib" hidden><div><p id="ribT"></p><select id="ribS" aria-label="Language"></select><button type="button" class="cta" id="ribG"></button><button type="button" class="x" id="ribX" data-ta="lc" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div></aside>
+
+<style>
+.hero{position:relative;height:max(100svh,640px);max-height:960px;background:linear-gradient(115deg,#0d1520,#16263a);color:#fff;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.nogl{background:#0f1825 url(img/strand.webp) right center/cover no-repeat}.nogl .lab,.nogl .big{display:none}
+.nav{position:relative;z-index:2;display:flex;align-items:center;gap:26px;padding:20px max(5vw,20px);max-width:1440px;margin:0 auto}
+.home{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;font-weight:600;font-size:17px;line-height:1.2;white-space:nowrap}.home img{width:104px}.home span{padding-inline-start:16px;border-inline-start:1px solid #46566c}
+.nav .lk{color:#e4e9f0;text-decoration:none;font-weight:550;padding:10px 0;white-space:nowrap}.nav .lk:hover{color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--teal)}
+.nav .sp{flex:1}.nav .cta{padding:6px 20px;min-height:44px;font-size:16px}
+.lng{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font-weight:600;font-size:16px;cursor:pointer;white-space:nowrap}.lng:hover span{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--teal)}
+.say{position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:clamp(6px,2.4svh,30px) max(5vw,20px) 0}.say>*{max-width:min(46vw,680px)}
+.say h1{font-size:calc(min(5vw,8.6svh,76px)*var(--hs,1));font-weight:750;font-stretch:110%;line-height:calc(var(--hl)*.96)}
+.say .sub{font-size:clamp(17px,2.35svh,20px);line-height:1.5;color:#d3dbe6;max-width:min(44vw,35em);margin-top:clamp(12px,2svh,20px)}
+.go{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:clamp(14px,2.6svh,26px)}
+.go .txt{color:#fff;font-weight:600;text-underline-offset:6px;text-decoration-color:var(--teal);text-decoration-thickness:2px;padding:10px 0}
+.lab{position:absolute;z-index:1;left:0;top:0;transform:translate(-50%,0);font-size:15px;line-height:1.2;font-weight:550;color:#aebaca;white-space:nowrap;text-align:center;transition:color .5s;pointer-events:none}.lab.on{color:#fff}
+.big{position:absolute;z-index:1;left:0;top:0;transform:translate(-50%,-50%);text-align:center;color:#16202e;line-height:1.15;pointer-events:none;transition:opacity .35s;width:11.5em}
+.big b{display:block;font-size:2.7em;font-weight:750;font-stretch:104%;letter-spacing:-.02em}.big span{display:block;font-weight:600}.big small{display:block;font-size:13px;margin-top:5px;color:#3d4a5c;font-weight:500}
+@media(max-aspect-ratio:5/4){
+ .hero{height:max(100svh,940px);max-height:1100px}.say>*{max-width:none}.say h1{font-size:calc(clamp(38px,7.4vw,70px)*var(--hs,1));max-width:11em}.say .sub{max-width:35em;font-size:17.5px}.lab{font-size:14px}
+}
+@media(max-width:1120px){.home span{display:none}}
+@media(max-width:960px){.nav{padding-top:14px;gap:14px}.nav .lk{display:none}.home{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px}.home span{display:block;border:0;padding:0;color:#cdd6e2}.home img{width:92px}}
+@media(max-width:480px){.hero{height:max(100svh,870px)}.lab{font-size:13px}.lng span{display:none}.nav{gap:6px}.nav .cta{padding:6px 15px;font-size:15px}}
+</style>
+<header class="hero" id="top">
+  <canvas id="strand" aria-hidden="true"></canvas>
+  <nav class="nav" aria-label="Main">
+    <a class="home" href="#top"><img src="logo.svg" alt="Pearl ERP One" width="1256" height="676"><span>Pearl ERP Solutions</span></a><i class="sp"></i>
+    <a class="lk" href="#cost" data-t="n1">Your cost</a><a class="lk" href="#screens" data-t="n2">Screens</a><a class="lk" href="#accounts" data-t="n3">Accounts</a><a class="lk" href="#questions" data-t="n4">Questions</a>
+    <button type="button" class="lng" data-lang data-ta="lt" aria-label="Choose your region and language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3.4 9h17.200M3.400 15h17.200"/></svg><span class="lname">English</span></button>
+    <a class="cta" href="#demo" data-t="demo">Book a demo</a>
+  </nav>
+  <div class="say" id="say">
+    <h1 data-t="h1">Know what each kilo really costs you.</h1>
+    <p class="sub" data-t="sub">Pearl ERP One is a custom ERP solution. It adds up material, scrap, wages, electricity and rent to give you your ground cost. Then you can set a selling price that covers it.</p>
+    <div class="go"><a class="cta" href="#cost" data-t="cta">Find my cost</a><a class="txt" href="#demo" data-t="demo">Book a demo</a></div>
+  </div>
+  <div id="labs"></div>
+  <div class="big" id="big"><b id="bigN">₹150.48</b><span id="bigT" data-t="g1">ground cost of 1 kg</span><small data-t="smp">Sample figures</small></div>
+</header>
+
+<style>
+#cost{background:var(--nacre)}
+.calc{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:stretch}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:14px 14px;align-content:start}.fm label{display:flex;flex-direction:column;justify-content:flex-end;font-size:14.5px;line-height:1.3;color:var(--soft);gap:5px}
+.fm input{width:100%;min-height:48px;padding:9px 12px;border:1px solid #cbc3cc;border-radius:8px;background:#fff;color:var(--ink);font:650 18px Anek,sans-serif;font-variant-numeric:tabular-nums;text-align:start}
+.fm .key input{border:2px solid var(--ink)}.fm .key{color:var(--ink);font-weight:600}
+.fm button{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--teal);text-decoration-thickness:2px;font-size:16px;font-weight:600;min-height:44px;padding:0;cursor:pointer}
+.res{background:var(--navy);color:#fff;padding:clamp(22px,3vw,40px);border-radius:var(--tag);display:flex;flex-direction:column}
+.res h3{font-size:clamp(27px,3.300vw,44px);color:#8fe0d8}.res.loss h3{color:#ff9d88}
+.res .m{color:#cfd8e4;font-size:18px;margin-top:10px;min-height:3.1em}
+.wf{margin:24px 0 26px;font-size:16px}.wf div{display:grid;min-height:34px;grid-template-columns:minmax(74px,132px) minmax(0,1fr) 78px;gap:14px;align-items:center}
+.wf s{position:relative;display:block;height:34px;text-decoration:none}.wf s i{position:absolute;top:5px;bottom:5px;background:var(--teal);min-width:2px;transition:inset-inline-start .35s,width .35s}
+.wf div:first-child s i{background:#8494ab}.wf .tot s i{background:#fff;top:2px;bottom:2px}.wf .tot{font-weight:700;min-height:44px}.wf s u{position:absolute;top:0;bottom:0;width:0;border-inline-start:2px dashed #ff9d88}
+.wf span{line-height:1.2}.wf span::first-letter{text-transform:uppercase}.wf b{text-align:end;font-variant-numeric:tabular-nums;font-weight:600}.wf .tot b{font-weight:750}
+.wf .now{color:#ffb3a2}.wf .now s{height:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:auto;border-top:1px solid #3a4a60;padding-top:20px}.two>div{display:flex;flex-direction:column;justify-content:space-between}.two span{display:block;color:#cfd8e4;line-height:1.3}.two b{display:block;font-size:clamp(30px,3.600vw,46px);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums}
+.note{font-size:15px;color:var(--soft);margin-top:22px}
+@media(max-width:960px){.calc{grid-template-columns:1fr}}
+@media(max-width:480px){.wf div{grid-template-columns:82px minmax(0,1fr) 60px;gap:10px;font-size:15px}:root[lang=ta] .wf div{grid-template-columns:98px minmax(0,1fr) 56px;font-size:13.500px}}
+</style>
+<section class="band" id="cost"><div class="in">
+  <div class="lead"><h2 data-t="ch">What should you sell it for?</h2><p data-t="cl">Put in one month from your own factory. The program does this same sum for you from the daily entries.</p></div>
+  <div class="calc">
+    <form class="fm" id="fm" onsubmit="return false">
+      <label class="key"><span data-t="f_rate">Material rate (₹ per kg)</span><input id="k_rate" type="number" inputmode="decimal" step="any" min="0" value="125"></label>
+      <label class="key"><span data-t="f_sell">You sell at (₹ per kg)</span><input id="k_sell" type="number" inputmode="decimal" step="any" min="0" value="148"></label>
+      <label><span data-t="f_scr">Scrap (%)</span><input id="k_scr" type="number" inputmode="decimal" step="any" min="0" max="90" value="4.86"></label>
+      <label><span data-t="f_ss">Scrap sells at (₹ per kg)</span><input id="k_ss" type="number" inputmode="decimal" step="any" min="0" value="30"></label>
+      <label><span data-t="f_made">Made in the month (kg)</span><input id="k_made" type="number" inputmode="decimal" step="any" min="0" value="3186"></label>
+      <label><span data-t="f_wag">Wages in the month (₹)</span><input id="k_wag" type="number" inputmode="decimal" step="any" min="0" value="32833"></label>
+      <label><span data-t="f_ele">Electricity in the month (₹)</span><input id="k_ele" type="number" inputmode="decimal" step="any" min="0" value="12667"></label>
+      <label><span data-t="f_die">Diesel in the month (₹)</span><input id="k_die" type="number" inputmode="decimal" step="any" min="0" value="2208"></label>
+      <label><span data-t="f_ren">Rent for the month (₹)</span><input id="k_ren" type="number" inputmode="decimal" step="any" min="0" value="18000"></label>
+      <label><span data-t="f_want">Profit you want (% on cost)</span><input id="k_want" type="number" inputmode="decimal" step="any" min="0" value="10"></label>
+      <button type="button" id="reset" data-t="reset">Back to sample figures</button>
+      <p class="note" style="grid-column:1/-1;margin:0" data-t="r_note">It starts with sample figures. Prices are before GST.</p>
+    </form>
+    <div class="res loss" id="res" aria-live="polite"><h3 id="verd"></h3><p class="m" id="verd2"></p><div class="wf" id="wf"></div>
+      <div class="two"><div><span data-t="r_cost">Ground cost of 1 kg</span><b id="oCost"></b></div><div><span id="askL"></span><b id="oAsk"></b></div></div></div>
+  </div>
+</div></section>
+
+<style>
+#floor{background:#fff}
+.fl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(28px,6vw,90px);align-items:center;padding:clamp(28px,3.600vw,48px) 0;border-top:1px solid #dfe1e6}
+.fl h3{font-size:clamp(25px,2.900vw,37px);margin-bottom:12px}.fl p{color:var(--soft);font-size:18px}.fl svg{width:100%;height:auto;display:block}.fl text{font-family:Manrope,Anek,sans-serif}
+.sheet{background:#eef1f3;padding:clamp(10px,1.500vw,20px)}.sheet img{width:100%}
+@media(max-width:700px){.fl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="floor"><div class="in">
+  <h2 style="max-width:16em;margin-bottom:clamp(28px,4vw,50px)" data-t="fh">The cost comes from what your floor does each day.</h2>
+  <div class="fl"><svg viewBox="0 0 480 250" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfdff"/><stop offset=".5" stop-color="#e3e4ea"/><stop offset="1" stop-color="#a9adba"/></linearGradient></defs>
+    <rect width="480" height="250" fill="#e2e7fb"/><ellipse cx="250" cy="216" rx="200" ry="13" fill="#b9c3ec"/>
+    <path d="M86 52H398c28 0 50 35 50 78s-22 78-50 78H86z" fill="url(#rg)"/><ellipse cx="86" cy="130" rx="46" ry="78" fill="#f1f1f5"/><g fill="none" stroke="#c9ccd6"><ellipse cx="86" cy="130" rx="38" ry="65"/><ellipse cx="86" cy="130" rx="30" ry="52"/><ellipse cx="86" cy="130" rx="23" ry="39"/></g><ellipse cx="86" cy="130" rx="15" ry="26" fill="#a98159"/><ellipse cx="88" cy="130" rx="10" ry="19" fill="#4b3623"/>
+    <g transform="translate(196 74)"><rect width="178" height="112" rx="3" fill="#fff" stroke="#1a2433" stroke-width="1.5"/><text x="14" y="25" font-size="13" fill="#5d6f7d" data-t="s_roll">Roll no.</text><text x="14" y="53" font-size="28" font-weight="800" fill="#16202e">4465</text><path d="M14 64H164" stroke="#1a2433"/><text x="14" y="83" font-size="13.5" font-weight="600" fill="#16202e">80 GSM, 34 in</text><text x="14" y="101" font-size="13.5" font-weight="600" fill="#16202e">76.74 kg</text><path d="M118 16v30M122 16v30M128 16v30M131 16v30M137 16v30M144 16v30M147 16v30M153 16v30M159 16v30M163 16v30" stroke="#1a2433" stroke-width="2"/></g></svg><div><h3 data-t="f1h">Every roll has a number</h3><p data-t="f1p">Type the roll number and its supplier, width, weight and rate are filled in. Scrap is weighed, and what it sells for is taken off the cost.</p></div></div>
+  <div class="fl"><svg viewBox="52 0 480 250" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#c6cbd2"/></linearGradient></defs>
+    <rect width="540" height="250" fill="#dfeeec"/><path d="M120 250V60a34 34 0 0 1 34-34h172a34 34 0 0 1 34 34v190z" fill="#aeb5bf"/><path d="M112 250V56a34 34 0 0 1 34-34h172a34 34 0 0 1 34 34v194z" fill="url(#mg)"/>
+    <rect x="134" y="52" width="196" height="150" rx="12" fill="#16202e"/><g id="odo" font-size="33" font-weight="800" text-anchor="middle"></g>
+    <rect x="156" y="140" width="152" height="16" rx="3" fill="#2a3850"/><rect x="156" y="146" width="152" height="4" fill="#c4ccd8"/><rect x="220" y="144" width="26" height="8" fill="#c63d2c"/>
+    <text x="232" y="184" text-anchor="middle" font-size="15" fill="#b9c4d2">kWh</text><circle cx="160" cy="226" r="5" fill="#8d95a1"/><circle cx="304" cy="226" r="5" fill="#8d95a1"/>
+    <path d="M134 64a12 12 0 0 1 12-12h70l-60 150h-10a12 12 0 0 1-12-12z" fill="#fff" opacity=".07"/>
+    <text x="372" y="96" font-size="15" fill="#33514f" data-t="s_yes">Yesterday</text><text x="372" y="118" font-size="19" font-weight="800" fill="#16202e">49,760</text><text x="372" y="154" font-size="15" fill="#33514f" data-t="s_unit">Units used</text><text x="372" y="182" font-size="26" font-weight="800" fill="#16202e">91</text></svg><div><h3 data-t="f2h">The meter is read at 8 PM</h3><p data-t="f2p">Staff enter the meter reading, the diesel used and the hours without power. The units used go into that day's cost.</p></div></div>
+  <div class="fl"><svg viewBox="0 0 480 250" aria-hidden="true"><rect width="480" height="250" fill="#f3e6ea"/>
+    <path d="M314 34V222" stroke="#1a2433" stroke-width="1.5" stroke-dasharray="4 5"/><text x="314" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#16202e" data-t="s_12">12 hours</text>
+    <g fill="#1a2433"><g id="man"><circle cx="46" cy="60" r="9"/><path d="M29 90c0-24 34-24 34 0z"/></g><use href="#man" y="60"/><use href="#man" y="120"/></g>
+    <rect x="86" y="50" width="228" height="40" fill="#1a2433"/><rect x="314" y="50" width="38" height="40" fill="#5cbdb5"/><rect x="86" y="110" width="228" height="40" fill="#1a2433"/><rect x="86" y="170" width="171" height="40" fill="#1a2433"/><rect x="257.500" y="170.500" width="56" height="39" fill="none" stroke="#b4442f" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <g font-size="22" font-weight="800"><text x="372" y="78" fill="#1d6f68">+2</text><text x="372" y="138" fill="#16202e">0</text><text x="372" y="198" fill="#a53a26">-3</text></g></svg>
+    <div><h3 data-t="f3h">A day is twelve hours</h3><p data-t="f3p">Tick who came and enter the extra or short hours. Wages go into the cost by the hour, and the salary sheet is ready too.</p></div></div>
+  <div class="fl" style="border-bottom:1px solid #dfe1e6"><div class="sheet"><img src="img/cost-summary.webp" width="1100" height="682" alt="Cost summary from the program: net material, labour, electricity, diesel and rent, then a total cost of Rs. 150.48 per kg and a price to ask of Rs. 165.53 for 10% profit"></div>
+    <div><h3 data-t="f4h">One page adds it up</h3><p data-t="f4p">The owner sees the total cost and the cost of one kilo for a day, a month or a year.</p></div></div>
+</div></section>
+
+<style>
+#custom{background:var(--navy);color:#fff;padding-block:clamp(52px,6.5vw,92px)}#custom .lead{margin-bottom:clamp(30px,4vw,54px)}#custom .lead p{color:#d3dbe6}
+.cu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}.cu::before{content:"";position:absolute;top:56px;inset-inline:10%;border-top:1.5px solid #6d7d93}
+.cu li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-inline:8px;font-size:clamp(17px,1.600vw,20px);font-weight:600;line-height:1.3}
+.cu i{height:112px;display:grid;place-items:center;position:relative}.cu i::before{content:"";width:var(--d);height:var(--d);background:url(img/pearl.webp) center/102%;border-radius:50%}
+@media(max-width:700px){.cu{grid-template-columns:1fr}.cu::before{top:36px;bottom:36px;inset-inline:39px auto;border-top:0;border-inline-start:1.5px solid #6d7d93}.cu li{flex-direction:row;text-align:start;gap:18px;padding:0;font-size:19px}.cu i{width:80px;height:76px;flex:none}.cu i::before{--d:56px}}
+</style>
+<section class="band" id="custom"><div class="in">
+  <div class="lead"><h2 data-t="cuh">A custom ERP solution, fitted to your factory.</h2><p data-t="cup">Show us how you work. We set up the program around what you make, how you measure it and what it costs you.</p></div>
+  <ul class="cu"><li><i style="--d:64px"></i><span data-t="cu1">What you make</span></li><li><i style="--d:74px"></i><span data-t="cu2">Your units</span></li><li><i style="--d:86px"></i><span data-t="cu3">Your working hours</span></li><li><i style="--d:98px"></i><span data-t="cu4">Your costs</span></li><li><i style="--d:112px"></i><span data-t="cu5">Your screens</span></li></ul>
+</div></section>
+
+<style>
+#screens{background:var(--teal);color:#0f1a26}#screens .lead p{color:#12303a}
+.tabs{display:flex;gap:6px 26px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 0 8px;min-height:44px;font:650 18px Anek,sans-serif;color:#17393f;cursor:pointer}.tabs button[aria-selected=true]{color:#0c1520;border-color:#0c1520}.tabs button:hover{color:#0c1520}
+.shot{border-radius:16px 16px 0 0;overflow:hidden;background:#0f1c2b;border:1px solid #0f1c2b;border-bottom:0;direction:ltr}.shot img{width:100%;aspect-ratio:1800/1125;object-fit:cover;object-position:top left}
+.cap{font-size:20px;line-height:1.4;font-weight:550;max-width:46em;margin-bottom:20px}
+.menu{background:var(--navy);color:#e8edf4;padding-top:clamp(36px,5vw,64px)}.menu h2{font-size:clamp(27px,3.300vw,40px)!important;margin-bottom:32px}
+.idx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px 28px;direction:ltr;text-align:left}.idx>:last-child{grid-column:span 2}.idx>:last-child ul{columns:2;column-gap:28px}.idx ul+h3{margin-top:26px}.idx li{break-inside:avoid;padding:4px 0;font-size:16.500px;line-height:1.35;color:#d5dde8}.idx h3{font-size:21px;margin-bottom:12px;color:var(--teal);font-weight:650;line-height:1.15}.idx ul{list-style:none;margin:0;padding:0}
+@media(max-width:980px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.idx>:last-child{grid-column:1/-1}.idx>:last-child ul{columns:3}}
+@media(max-width:700px){.idx{grid-template-columns:1fr 1fr}.idx>:last-child ul{columns:2}.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.tabs button{flex:none}.shot{overflow-x:auto;margin-inline-end:-20px;border-radius:12px 0 0 0}.shot img{width:760px;max-width:none}.cap{font-size:18px}}
+</style>
+<section id="screens">
+  <div class="band" style="padding-bottom:0"><div class="in">
+    <div class="lead"><h2 data-t="sh">See the program as it really looks.</h2><p data-t="sp">Screens from the program itself, filled with a sample company.</p></div>
+    <div class="tabs" id="tabs" role="tablist"></div><p class="cap" id="cap"></p>
+    <div class="shot" id="shot" role="tabpanel" tabindex="0"><img id="shotI" src="img/cost.webp" width="1800" height="1125" alt=""></div>
+  </div></div>
+  <div class="band menu"><div class="in"><h2 id="menuH"></h2><div class="idx" id="idx" lang="en"></div></div></div>
+</section>
+
+<style>
+#accounts{background:var(--nacre)}
+.sim{display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr) minmax(0,350px);gap:clamp(22px,3vw,44px);align-items:start}
+.form{font:15px/1.45 var(--ui);background:#fff;border:1px solid #d5dde2;border-radius:14px;padding:20px;color:#14283a}
+.form h3{font:800 18px/1.3 var(--ui);letter-spacing:0;margin-bottom:14px}.form label{display:block;font-size:14px;color:#5d6f7d;margin:12px 0 4px}
+.form select,.form input{width:100%;min-height:46px;padding:9px 11px;border:1px solid #d5dde2;border-radius:8px;background:#eef1f3;color:#14283a;font:600 16px var(--ui)}.form input:disabled{color:#5d6f7d}.form .pr{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.form button{width:100%;min-height:48px;margin-top:16px;border:0;border-radius:8px;background:#b4442f;color:#fff;font:800 16px var(--ui);cursor:pointer}.form button.inv{background:#1f7a8c}.form button.done{background:#14283a}.form button:hover{filter:brightness(1.1)}
+.msg{font-size:14px;color:#5d6f7d;margin-top:10px;min-height:3em}.msg.bad{color:#a53a26;font-weight:700}
+.rec{list-style:none;margin:0;padding:0;position:relative}.rec::before{content:"";position:absolute;inset-inline-start:17px;top:36px;bottom:40px;width:1.5px;background:#bfb8c2}
+.rec li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;min-height:82px;align-items:center}.rec .one b{grid-row:span 2}
+.rec li+li::after{content:"";position:absolute;top:0;inset-inline:54px 0;border-top:1px solid var(--line)}
+.rec i{width:36px;height:36px;border-radius:50%;background:url(img/pearl.webp) center/106%;grid-row:span 2;filter:grayscale(1) contrast(.55) brightness(1.22);transition:filter .4s,box-shadow .6s;position:relative;z-index:1;box-shadow:0 0 0 5px var(--nacre)}
+.rec b{font-size:19px;font-weight:650;line-height:1.25}.rec span{grid-column:2;color:var(--soft);font-size:15.500px;line-height:1.35;min-height:1.35em}
+.rec em{grid-column:3;grid-row:1/span 2;font-style:normal;font-weight:700;font-size:21px;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap;color:#6a7484}
+.rec .hit i{filter:none;box-shadow:0 0 0 5px var(--nacre),0 5px 12px 4px rgba(26,36,51,.22)}.rec .hit em{color:var(--ink)}.rec .now i{box-shadow:0 0 0 5px var(--nacre),0 0 0 8px var(--teal)}
+.bill{font:13px/1.45 var(--ui);direction:ltr;text-align:left;background:#fff;color:#111;border:1px solid #1a2433;padding:16px 16px 14px;box-shadow:12px 14px 0 #e6dfe4}
+.bill h3{font:800 15px/1.2 var(--ui)!important;text-align:center;letter-spacing:0;padding-bottom:10px;border-bottom:1px solid #1a2433}.bill .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.bill .r b{font-variant-numeric:tabular-nums;text-align:right}.bill hr{border:0;border-top:1px solid #1a2433;margin:9px 0}.bill .t{font-size:18px;font-weight:800}.bill.wait .v{opacity:.38}
+@media(max-width:1120px){.sim{grid-template-columns:minmax(0,320px) minmax(0,1fr)}.bill{grid-column:1/-1;max-width:480px}}
+@media(max-width:760px){.sim{grid-template-columns:1fr}.rec em{font-size:18px}.rec li{gap:2px 12px}}
+</style>
+<section class="band" id="accounts"><div class="in">
+  <div class="lead"><h2 data-t="ah">The accounts are there too.</h2><p data-t="ap">Costing is our main work. We added accounts to make things easy for you, so one sale entry also gives you the packing list, the GST invoice and what the buyer owes. Try it.</p></div>
+  <div class="sim">
+    <form class="form" id="form" onsubmit="return false">
+      <h3 data-t="a_t">Sale</h3>
+      <label for="buyer" style="margin-top:0" data-t="a_buy">Buyer</label><select id="buyer"></select>
+      <label for="item" data-t="a_item">Item</label><select id="item"></select>
+      <div class="pr"><div><label for="kg" data-t="a_kg">Weight (kg)</label><input id="kg" type="number" inputmode="decimal" min="1" step="0.5" value="40"></div>
+      <div><label for="rate" data-t="a_rate">Rate (₹ per kg)</label><input id="rate" type="number" inputmode="decimal" min="1" step="0.5" value="166"></div></div>
+      <button type="button" id="act"></button><p class="msg" id="msg" role="status"></p>
+    </form>
+    <ol class="rec" id="rec"></ol>
+    <div class="bill wait" id="bill" lang="en"></div>
+  </div>
+  <p class="note" data-t="smp">Sample figures</p>
+</div></section>
+
+<style>
+#people{background:var(--blue);color:#fff;padding-bottom:0}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,60px);margin-top:clamp(32px,4vw,56px)}.ppl>div{display:flex;flex-direction:column}.ppl h3{font-size:30px;margin-bottom:8px}.ppl p{font-size:17.500px;color:#eef2ff;margin-bottom:26px}
+.ph{margin-top:auto;height:clamp(380px,38vw,500px);overflow:hidden;border-radius:34px 34px 0 0;border:9px solid #0e1621;border-bottom:0;background:#0e1621;max-width:330px;width:100%}.ph img{width:100%;border-radius:24px 24px 0 0}
+.tst{display:inline-block;font-size:15px;font-weight:650;background:#fff;color:#1b3fb4;padding:2px 12px 1px;border-radius:12px 3px 12px 3px;vertical-align:6px;margin-inline-start:10px;font-stretch:100%;line-height:1.5}
+@media(max-width:860px){.ppl{grid-template-columns:1fr}.ph{height:340px;margin-inline:auto}#people .ppl>div+div{border-top:1px solid #6f90ff;padding-top:36px}}
+</style>
+<section class="band" id="people"><div class="in">
+  <h2 style="max-width:16em" data-t="ph">Three people sign in. Each sees their own work.</h2>
+  <div class="ppl">
+    <div><h3 data-t="p1h">Owner</h3><p data-t="p1p">Everything: costs, scrap, sales, dues, stock, payroll, profit and loss.</p><div class="ph"><img src="img/phone-owner.webp" width="780" height="1560" alt="Owner's dashboard on a phone"></div></div>
+    <div><h3 data-t="p2h">Staff</h3><p data-t="p2p">Production, dispatch, attendance, orders and stock. They do not see costs, salaries or profit.</p><div class="ph"><img src="img/phone-staff.webp" width="780" height="1560" alt="Staff dashboard on a phone"></div></div>
+    <div><h3><span data-t="p3h">Buyer</span><span class="tst" data-t="p3t">In testing</span></h3><p data-t="p3p">Signs in with a GST number to book orders and see bills and balance.</p><div class="ph"><img src="img/phone-buyer.webp" width="780" height="1560" alt="Buyer portal on a phone"></div></div>
+  </div>
+</div></section>
+
+<style>
+#keep{background:var(--navy);color:#fff}
+.pf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(30px,6vw,96px);align-items:center}
+.zero{font-size:clamp(92px,16vw,220px);line-height:1;font-weight:750;font-stretch:88%;letter-spacing:-.03em;white-space:nowrap}:root:not([lang=en]) .zero{font-size:clamp(70px,11vw,150px);letter-spacing:0;line-height:1.3}
+#keep h2{font-size:clamp(28px,3.600vw,46px)!important;margin-bottom:18px}.pf p{color:#cfd8e4;font-size:18.500px}.pf p+p{margin-top:14px}
+@media(max-width:860px){.pf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="keep"><div class="in pf"><div class="zero" data-t="ko" aria-hidden="true">1 kg</div>
+  <div><h2 data-t="kh">Keep your accounting software. We work on cost.</h2><p data-t="k1">Tally and other accounting programs keep your financial accounts, and they do it well. We answer a different question: what does one kilo cost you to make, and what should you sell it for?</p><p data-t="k2">Pearl ERP Solutions built this program inside a working factory in Kashipur that makes non-woven fabric and bags.</p></div></div></section>
+
+<style>
+#questions{background:var(--nacre)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,50px) clamp(32px,6vw,90px);margin-top:clamp(32px,4vw,56px)}.qa h3{font-size:23px;font-weight:650;margin-bottom:8px;line-height:calc(var(--hl) + .12)}.qa p{color:var(--soft)}
+@media(max-width:760px){.qa{grid-template-columns:1fr}}
+</style>
+<section class="band" id="questions"><div class="in"><h2 data-t="qh">Straight answers</h2><div class="qa">
+  <div><h3 data-t="q1">Does it replace Tally?</h3><p data-t="a1">No. Tally is financial accounting software, and you can keep using it. We work on cost accounting. The accounts in our program are there to make things easy for you.</p></div><div><h3 data-t="q2">What goes into the ground cost?</h3><p data-t="a2">Material less what the scrap sells for, wages, electricity with its fixed charge, diesel and rent, divided by the kilos you made.</p></div>
+  <div><h3 data-t="q3">I don't make bags. Will it fit?</h3><p data-t="a3">Yes. It is a custom ERP solution. Items, units and GST rates are yours to set, and we change the production screens to suit what you make. Today they are written for rolls and bags.</p></div><div><h3 data-t="q4">Is the program in my language too?</h3><p data-t="a4">This website is. The program's own screens are in English today.</p></div>
+  <div><h3 data-t="q5">Will it work on a phone?</h3><p data-t="a5">Yes. It opens in a phone browser, and staff can do the day's entries there.</p></div><div><h3 data-t="q6">What is the price?</h3><p data-t="a6">It depends on what you make and how many people will use it. Ask us on WhatsApp.</p></div>
+</div></div></section>
+
+<style>
+#demo{background:linear-gradient(115deg,#0d1520,#16263a);color:#fff}
+#demo .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(30px,6vw,90px);align-items:center}
+#demo h2{margin-bottom:16px}#demo .p1{color:#d3dbe6;font-size:19px;margin-bottom:28px}
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;align-items:end}.ask label{display:block;font-size:15.500px;line-height:1.3;color:#d3dbe6;margin-bottom:5px}
+.ask input,.ask select{width:100%;min-height:50px;padding:10px 14px;border:1px solid #4b5d75;border-radius:8px;background:#1d2a3c;color:#fff;font:550 17px Anek,sans-serif}.ask input::placeholder{color:#93a2b5}.ask .cta{grid-column:1/-1;justify-self:start;margin-top:6px}
+.dir{margin-top:26px;color:#d3dbe6}.dir a{color:#fff;font-weight:650;text-underline-offset:5px;text-decoration-color:var(--teal);overflow-wrap:anywhere}
+.orb{width:min(100%,460px);justify-self:end;aspect-ratio:1}
+footer{background:var(--deep);color:#aebaca;padding:34px max(5vw,20px);font-size:16px}footer .in{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}footer img{width:88px}footer svg.fg{vertical-align:-2px;margin-inline-start:6px;border-radius:2px}footer b{color:#fff;font-weight:650}
+.reg{background:none;border:0;color:#fff;font-size:16px;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--teal);text-decoration-thickness:2px}
+@media(max-width:820px){#demo .in{grid-template-columns:1fr}.orb{width:230px;justify-self:center;order:-1}}
+@media(max-width:480px){.ask{grid-template-columns:1fr}}
+</style>
+<section class="band" id="demo"><div class="in">
+  <div><h2 data-t="dh">See your own ground cost</h2><p class="p1" data-t="dp">Tell us what you make. We will open the program with you and work out the cost of one kilo.</p>
+    <form class="ask" onsubmit="return false"><div><label for="make" data-t="d_make">What do you make?</label><input id="make" type="text" autocomplete="off" maxlength="60" data-tp="d_ex" placeholder="Paper cups, brassware, bags"></div><div><label for="ppl" data-t="d_ppl">How many people will use it?</label><select id="ppl"><option>1-3</option><option>4-10</option><option>10+</option></select></div>
+    <a class="cta" id="wa" href="https://wa.me/917252020252" target="_blank" rel="noopener" data-t="d_go">Ask on WhatsApp</a></form>
+    <p class="dir">WhatsApp <a href="https://wa.me/917252020252" target="_blank" rel="noopener"><bdi dir="ltr">72520 20252</bdi></a> <span data-t="d_or">or write to</span> <a href="mailto:pearlnonwovens@gmail.com"><bdi dir="ltr">pearlnonwovens@gmail.com</bdi></a></p></div>
+  <img class="orb" src="img/pearl.webp" width="900" height="900" alt="">
+</div></section>
+<footer><div class="in"><img src="logo.svg" alt="Pearl ERP One" width="1256" height="676"><span data-t="ft">Every detail, polished like a pearl.</span>
+<span><b>Pearl ERP Solutions</b><br><span data-t="fc">Custom ERP solutions for factories</span><br><span data-t="fm">Proudly made in India</span> <svg class="fg" width="24" height="16" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><rect width="30" height="7" fill="#FF9933"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg></span>
+<button type="button" class="reg" data-lang><span id="regN"></span></button></div></footer>
+
+<style>
+dialog{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-height:min(86vh,860px);border-radius:28px 6px 28px 6px;background:#fff;color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(9,14,22,.72)}
+.dl{padding:clamp(20px,3.500vw,44px)}.dl header{display:flex;gap:16px;align-items:start;justify-content:space-between;margin-bottom:26px}.dl h2{font-size:clamp(25px,3.200vw,38px)!important}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}.rg>div{border-top:1px solid #dfe1e6;padding-top:14px}.rg>:first-child{grid-column:1/-1}.rg h3{font-size:20px;font-weight:650;line-height:1.35;margin-bottom:4px}
+.rg button{background:none;border:0;padding:0;min-height:44px;margin-inline-end:22px;font-size:17.500px;color:#1f49cf;cursor:pointer;font-weight:550}.rg button:hover{text-decoration:underline;text-underline-offset:5px}.rg button[aria-current]{color:var(--ink);font-weight:750}
+.rg>:first-child button{font-size:clamp(20px,2.200vw,26px);margin-inline-end:34px}
+@media(max-width:700px){.rg{grid-template-columns:1fr 1fr;gap:20px}}
+</style>
+<dialog id="dlg" aria-labelledby="dlgH"><div class="dl"><header><h2 id="dlgH" data-t="lt">Choose your region and language</h2><button type="button" class="x" id="dlgX" data-ta="lc" aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header><div class="rg" id="rgs"></div></div></dialog>
+
+<script src="lang/en.js"></script>
+<script src="strand.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const r2 = x => Math.round((x + (x < 0 ? -1e-9 : 1e-9)) * 100) / 100, num = n => r2(n).toLocaleString('en-IN');
+const fix = n => r2(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const iso = s => root.dir === 'rtl' ? '\u2066' + s + '\u2069' : s, rs = n => iso('₹' + fix(n)), rs0 = n => iso('₹' + Math.round(n).toLocaleString('en-IN'));
+
+/* ---- words ---- */
+let lang = 'en';
+const T = (k, v) => { let s = (TEXT[lang] || TEXT.en)[k] || TEXT.en[k] || ''; for (const p in v || {}) s = s.replace('{' + p + '}', v[p]); return s };
+const place = (code, l) => { try { return new Intl.DisplayNames([l], { type: 'region' }).of(code) } catch (e) { return code } };
+
+/* ---- ground cost: the same sum as the Owner Summary in the program ---- */
+const KEYS = ['rate', 'sell', 'scr', 'ss', 'made', 'wag', 'ele', 'die', 'ren', 'want'], START = Object.fromEntries(KEYS.map(k => ['k_' + k, $('k_' + k).defaultValue]));
+const read = o => Object.fromEntries(KEYS.map(k => [k, Math.max(0, parseFloat(o ? o['k_' + k] : $('k_' + k).value) || 0)]));
+function cost(v) { const used = v.made / (1 - Math.min(v.scr, 90) / 100), per = x => x / v.made;
+  const p = [['mat', v.rate], ['scr', (used - v.made) * (v.rate - v.ss) / v.made], ['wag', per(v.wag)], ['ele', per(v.ele)], ['die', per(v.die)], ['ren', per(v.ren)]];
+  const total = r2(p.reduce((a, x) => a + x[1], 0)); return { p, total, ask: r2(total * (1 + v.want / 100)), gain: r2(v.sell - total) } }
+function showCost() {
+  const v = read(), ok = v.made > 0 && v.rate > 0, c = ok ? cost(v) : null;
+  $('askL').textContent = T('r_ask', { p: num(v.want) }); $('oCost').textContent = ok ? rs(c.total) : '-'; $('oAsk').textContent = ok ? rs(c.ask) : '-';
+  $('res').className = 'res' + (ok && c.gain < 0 ? ' loss' : '');
+  if (!ok) { $('verd').textContent = T('r_bad'); $('verd2').textContent = ''; $('wf').innerHTML = ''; return }
+  $('verd').textContent = T(c.gain < 0 ? 'r_loss' : 'r_gain', { x: rs(Math.abs(c.gain)) });
+  $('verd2').textContent = (c.gain < 0 && v.sell > v.rate ? T('r_look', { x: rs(v.sell - v.rate) }) + ' ' : '') + T('r_month', { x: rs0(Math.abs(c.gain) * v.made) }) + (lang === 'hi' || lang === 'bn' ? '।' : lang === 'ur' ? '۔' : '.');
+  const mx = Math.max(c.total, v.sell) * 1.03, pc = x => (Math.max(0, x) / mx * 100).toFixed(2) + '%', line = v.sell > 0 ? `<u style="inset-inline-start:${pc(v.sell)}"></u>` : ''; let at = 0;
+  $('wf').innerHTML = c.p.map(([k, x]) => { const h = `<div><span>${T(k)}</span><s><i style="inset-inline-start:${pc(at)};width:${pc(x)}"></i>${line}</s><b>${iso(fix(x))}</b></div>`; at += x; return h }).join('')
+    + `<div class="tot"><span>${T('r_cost')}</span><s><i style="inset-inline-start:0;width:${pc(c.total)}"></i>${line}</s><b>${iso(fix(c.total))}</b></div>` + (v.sell > 0 ? `<div class="now"><span>${T('g2')}</span><s>${line}</s><b>${iso(fix(v.sell))}</b></div>` : '');
+}
+KEYS.forEach(k => $('k_' + k).oninput = showCost);
+$('reset').onclick = () => { for (const i in START) $(i).value = START[i]; showCost() };
+
+/* ---- hero strand ---- */
+const BASE = cost(read(START)), SEEN = () => [[rs(BASE.total), 'g1'], [rs(+START.k_sell), 'g2'], [rs(BASE.ask), 'g3']];
+$('labs').innerHTML = '<span class="lab"></span>'.repeat(5);
+const labs = [...document.querySelectorAll('.lab')], hero = $('top'), big = $('big'); let shown = 0, textEnd = .5, fold = .8;
+const layout = (a, t) => {
+  const b = (i, k) => calm ? 0 : Math.sin(t * .55 + i * .8) * k, flip = L => root.dir === 'rtl' ? L.map(s => [a - s[0], s[1], s[2]]) : L;
+  if (a > 1.26) { const g = Math.min(.272, (a - .62) * .31), k = a < 1.8 ? (a - .8) : 1 + (a - 1.8) * .55, X = [.0, .115, .285, .48, .695, .925], Y = [.925, .852, .806, .783, .762, .69], Q = [.022, .029, .037, .046, .057, .073];
+    return flip([...X.map((x, i) => [x * k, Y[i] + b(i, .004), Q[i] * Math.min(1, .64 + .36 * k)]), [a - g * 1.654, .485 + b(6, .005), g], [a - .13, .225 + b(7, .004), .054], [a - .045, .160 + b(8, .003), .042], [a + .03, .105, .031], [a + .1, .06, .023]]); }
+  const y = textEnd + .058, q = Math.min(.031, a * .058), r = Math.max(.13, Math.min(a * .435, .30, fold - y - .095)), cy = y + .095 + r;
+  return flip([...[-.1, .10, .30, .50, .70, .90].map((x, i) => [x * a, y + [.016, .008, .002, 0, .002, .010][i] + b(i, .002), q * (.66 + i * .09)]), [a * .56, cy + b(6, .003), r], [a * 1.12, cy + r * .1, q], [a * 1.4, cy, q], [a * 1.6, cy, q], [a * 1.8, cy, q]]);
+};
+/* long headlines in some languages step down until the strand has room */
+const measure = () => { const H = hero.clientHeight, lim = hero.clientWidth / H > 1.26 ? .665 : .565;
+  for (const s of [1, .92, .84, .76, .68, .6]) { root.style.setProperty('--hs', s); textEnd = ($('say').getBoundingClientRect().bottom - hero.getBoundingClientRect().top) / H; if (textEnd <= lim) break }
+  fold = (innerHeight - 52) / H };
+measure();
+let redraw = () => {};
+const st = window.Strand && Strand.start($('strand'), layout);
+if (!st) hero.classList.add('nogl'); else {
+  let on = true, last = 0;
+  const put = L => { const H = hero.clientHeight, tall = hero.clientWidth / H <= 1.26;
+    labs.forEach((e, i) => { const s = L[i + 1], up = tall && i === 4, half = e.offsetWidth / 2 + 6, x = Math.min(Math.max(s[0] * H, half), hero.clientWidth - half); e.style.transform = `translate(-50%,${up ? '-100%' : 0}) translate(${x.toFixed(1)}px,${((up ? s[1] - s[2] : s[1] + s[2]) * H + (up ? -8 : 9)).toFixed(1)}px)` });
+    const g = L[6]; big.style.fontSize = Math.max(14, g[2] * H * .083) + 'px'; big.style.transform = `translate(-50%,-50%) translate(${(g[0] * H).toFixed(1)}px,${((g[1] + g[2] * (tall ? .06 : .16)) * H).toFixed(1)}px)` };
+  const CY = 8.5, frame = ms => { const t = ms / 1000, c = t % CY, p = calm ? 3 : c < 5.6 ? -.8 + c * 1.27 : 6.3 + (c - 5.6) * 1.6;
+    put(st.draw(calm ? 0 : t, p)); labs.forEach((e, i) => e.classList.toggle('on', calm || Math.abs(p - i - 1) < .75));
+    const n = Math.floor((t + CY - 5.3) / CY) - 1;
+    if (!calm && n >= 0 && n !== last) { last = n; shown = (shown + 1) % 3; big.style.opacity = 0; setTimeout(() => { bigText(); big.style.opacity = 1 }, 340) } };
+  const loop = ms => { if (!on) return; frame(ms); requestAnimationFrame(loop) };
+  if (calm) frame(0); else requestAnimationFrame(loop);
+  redraw = () => { if (calm) frame(0) };
+  const seen = new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting; if (on && !was && !calm) requestAnimationFrame(loop) }); seen.observe(hero);
+  hero.addEventListener('pointermove', e => { const h = hero.getBoundingClientRect(); st.m.tx = (e.clientX - h.left) / h.width * 2 - 1; st.m.ty = 1 - (e.clientY - h.top) / h.height * 2 });
+}
+const fitR = new ResizeObserver(() => { measure(); redraw() }); fitR.observe(hero); if (document.fonts) document.fonts.addEventListener('loadingdone', () => { measure(); redraw() });
+const bigText = () => { const s = SEEN()[shown]; $('bigN').textContent = s[0]; $('bigT').textContent = T(s[1]) };
+
+/* ---- one sale through the accounts: tax by state, round-off to the rupee, dues with GST ---- */
+const BUY = [['Rangoli Sweets', 'Kashipur', 'Uttarakhand', '05', 156621], ['Shubh Vivah Stores', 'Rudrapur', 'Uttarakhand', '05', 75044], ['Brassware Exports Co.', 'Moradabad', 'Uttar Pradesh', '09', 92472]];
+const ITEM = [{ n: 'D-cut bags 10x14, 80 GSM', b: 'Non Woven Fabric Bags', hsn: '6305', gst: 18, stock: 250.32, rate: 166 }, { n: 'Loop handle bags 14x18, 80 GSM', b: 'Non Woven Fabric Bags', hsn: '6305', gst: 18, stock: 231.41, rate: 178 }, { n: 'Fabric roll no. 4465, 80 GSM', b: 'Non Woven Fabric Roll', hsn: '5603', gst: 5, stock: 76.74, rate: 142, roll: 1 }];
+const fresh = () => ({ step: 0, stock: ITEM.map(i => i.stock), due: BUY.map(b => b[4]), inv: 12, pl: 2, day: 3, s: null, m: ['a_m0'] });
+let S = fresh(), hot = [];
+$('buyer').innerHTML = BUY.map((b, i) => `<option value="${i}">${b[0].replace(' Co.', '')}, ${b[1]}</option>`).join('');
+$('item').innerHTML = ITEM.map((b, i) => `<option value="${i}">${b.n}</option>`).join('');
+const calc = s => { const it = ITEM[s.item], tv = r2(s.kg * s.rate), out = BUY[s.buyer][3] !== '05', half = r2(tv * it.gst / 200), ig = r2(tv * it.gst / 100), tax = out ? ig : r2(half * 2), tot = Math.round(tv + tax); return { it, tv, out, half, ig, tax, tot, ro: r2(tot - tv - tax) } };
+const cur = () => ({ buyer: +$('buyer').value, item: +$('item').value, kg: parseFloat($('kg').value) || 0, rate: parseFloat($('rate').value) || 0 });
+const no = n => `SC/${n}/26-27`, pl = n => `PL-20261224-0${n}`, kgs = n => iso(num(n) + ' kg');
+function show() {
+  const s = S.s || cur(), c = calc(s), b = BUY[s.buyer], n = S.step, it = c.it, ch = (a, z) => `<bdi dir="ltr">${a} → ${z}</bdi>`;
+  const rows = [['a_r1', n ? ch(num(S.stock[s.item] + s.kg), num(S.stock[s.item])) : '', kgs(S.stock[s.item]), n > 0], ['a_r2', n ? `<bdi dir="ltr">${pl(S.pl)}</bdi>` : '', n ? kgs(s.kg) : '', n > 0],
+    ['a_r3', n > 1 ? `<bdi dir="ltr">${no(S.inv)}, ${c.out ? 'IGST' : 'CGST + SGST'} ${it.gst}%</bdi>` : '', n > 1 ? rs0(c.tot) : '', n > 1], ['a_r4', n > 1 ? ch('₹' + num(S.due[s.buyer] - c.tot), '₹' + num(S.due[s.buyer])) : `<bdi>${b[0]}</bdi>`, rs0(S.due[s.buyer]), n > 1], ['a_r5', '', T('a_ent', { n: S.day }), n > 1]];
+  $('rec').innerHTML = rows.map((r, i) => `<li class="${r[1] ? '' : 'one '}${r[3] ? 'hit' : ''}${hot.includes(i) ? ' now' : ''}"><i></i><b>${T(r[0])}</b>${r[1] && `<span>${r[1]}</span>`}<em>${r[2]}</em></li>`).join('');
+  $('bill').className = 'bill' + (n > 1 ? '' : ' wait');
+  $('bill').innerHTML = `<h3>Tax Invoice</h3><div class="v"><div class="r" style="padding-top:9px"><b style="text-align:left">Sample Company<br><span style="font-weight:500">Kashipur, Uttarakhand</span></b><b>${no(S.inv)}<br><span style="font-weight:500">24-Dec-26</span></b></div><hr>Buyer (Bill to)<br><b>${esc(b[0])}</b><br>${b[1]}, ${b[2]}, code ${b[3]}<hr>
+    <div class="r"><span>${it.b}<br><i>${esc(it.n.split(' no.')[0].split(',')[0])}</i></span><b>${fix(c.tv)}</b></div><div class="r"><span>HSN ${it.hsn}</span><span>${num(s.kg)} kg at ₹${num(s.rate)}</span></div><hr>
+    ${c.out ? `<div class="r"><span>IGST ${it.gst}%</span><b>${fix(c.ig)}</b></div>` : `<div class="r"><span>CGST ${it.gst / 2}%</span><b>${fix(c.half)}</b></div><div class="r"><span>SGST ${it.gst / 2}%</span><b>${fix(c.half)}</b></div>`}
+    <div class="r"><span>Round off</span><b>${c.ro < 0 ? '(-)' : ''}${fix(Math.abs(c.ro))}</b></div><hr><div class="r t"><span>Total</span><span>₹${fix(c.tot)}</span></div></div>`;
+  const a = $('act'); a.textContent = T(['a_b1', 'a_b2', 'a_b3'][n]); a.className = ['', 'inv', 'done'][n];
+  $('msg').textContent = T(S.m[0], { x: S.m[1] == null ? '' : iso(num(S.m[1])) }); $('msg').className = 'msg' + (S.m[2] ? ' bad' : '');
+  ['buyer', 'item', 'kg', 'rate'].forEach(i => $(i).disabled = n > 0 || (i === 'kg' && !!ITEM[$('item').value].roll));
+}
+const say = (k, x, bad) => { S.m = [k, x, bad]; show() };
+function pick(k) { const i = +$('item').value, it = ITEM[i]; $('rate').value = it.rate; if (it.roll) { $('kg').value = S.stock[i]; say(S.stock[i] > 0 ? 'a_m5' : 'a_m6', S.stock[i], !(S.stock[i] > 0)) } else { if (S.was || +$('kg').value > S.stock[i] || !(+$('kg').value > 0)) $('kg').value = Math.min(40, S.stock[i]); say(k || 'a_m0') } S.was = !!it.roll }
+let timer = 0; const glow = l => { clearInterval(timer); hot = calm ? l : []; show(); if (calm) return; let k = 0; const tick = () => { hot = k < l.length ? [l[k]] : []; [...$('rec').children].forEach((e, i) => e.classList.toggle('now', hot.includes(i))); if (k++ > l.length) clearInterval(timer) }; tick(); timer = setInterval(tick, 420) };
+$('act').onclick = () => {
+  if (S.step === 0) { const s = cur(), have = S.stock[s.item]; if (!(s.kg > 0) || !(s.rate > 0)) { say(have > 0 ? 'a_m7' : 'a_m6', have, 1); return } if (s.kg > have + .005) { say('a_m6', have, 1); return }
+    S.s = s; S.stock[s.item] = r2(have - s.kg); S.step = 1; S.m = ['a_m1']; glow([0, 1]) }
+  else if (S.step === 1) { S.due[S.s.buyer] += calc(S.s).tot; S.day++; S.step = 2; S.m = ['a_m2']; glow([2, 3, 4]) }
+  else { S.step = 0; S.s = null; S.inv++; S.pl++; hot = []; if (ITEM[$('item').value].roll) $('item').value = 0; pick() }
+};
+$('buyer').onchange = () => say(BUY[$('buyer').value][3] === '05' ? 'a_m3' : 'a_m4'); $('item').onchange = () => pick(); $('kg').oninput = $('rate').oninput = show;
+
+/* ---- screens ---- */
+const SHOTS = ['cost', 'dashboard', 'rolls', 'payroll', 'orders', 'invoices']; let tab = 0;
+$('tabs').innerHTML = SHOTS.map((s, i) => `<button type="button" role="tab" id="tab${i}" aria-controls="shot"></button>`).join('');
+const tabs = [...$('tabs').children], open = i => { tab = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; t.textContent = T('t' + (k + 1)) }); $('cap').textContent = T('c' + (i + 1)); const src = `img/${SHOTS[i]}.webp`; if ($('shotI').getAttribute('src') !== src) { $('shotI').src = src; $('shot').scrollLeft = 0 } $('shotI').alt = T('t' + (i + 1)); $('shot').setAttribute('aria-labelledby', 'tab' + i) };
+tabs.forEach((t, i) => { t.onclick = () => open(i); t.onkeydown = e => { let d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { if (root.dir === 'rtl') d = -d; const n = (i + d + tabs.length) % tabs.length; open(n); tabs[n].focus() } } });
+const MENU = [['Accounting', 'Ledgers|Add customer|Purchase|Sale (tax invoice)|Receipt|Payment|Credit note|Debit note|Contra|Journal|Day Book|Bank statement|Customer dues|Supplier dues|Statements'], ['Inventory', 'SKU (stock items)|Units|Purchase order|Sales order|Production report|Sale (material out)|Bags in stock|Fabric rolls|Sheets|Sales order book'], ['Payroll', 'Employees|Departments|Daily expenses|Advances|Payroll reports'], ['Buyers', 'Online orders|Buyer queries|Buyer requirements|Offers|Buyer logins'], ['Reports and overview', 'Dashboard|Owner summary|Purchase|Production|Sales (dispatch)|Log']];
+const list = m => `<h3>${m[0]}</h3><ul>${m[1].split('|').map(x => `<li>${x}</li>`).join('')}</ul>`, total = MENU.reduce((a, m) => a + m[1].split('|').length, 0);
+$('idx').innerHTML = [[4], [1], [2, 3], [0]].map(c => `<div>${c.map(i => list(MENU[i])).join('')}</div>`).join('');
+$('odo').innerHTML = [...'49851'].map((d, i) => `<rect x="${150 + i * 34}" y="70" width="30" height="50" rx="3" fill="${i === 4 ? '#c63d2c' : '#f3f4f6'}"/><text x="${165 + i * 34}" y="107" fill="${i === 4 ? '#fff' : '#16202e'}">${d}</text>`).join('');
+
+/* ---- ask on WhatsApp: greeting in the visitor's language, details in English for the team ---- */
+const ask = () => { const m = $('make').value.trim(), P = L10N.region ? place(L10N.region, 'en') : ''; $('wa').href = 'https://wa.me/917252020252?text=' + encodeURIComponent(`${T('d_msg')}\n\n(Makes: ${m || '-'}. Users: ${$('ppl').value}. Language: ${L10N.eng[lang]}.${P ? ` Country: ${P}.` : ''})`) };
+$('make').oninput = $('ppl').onchange = ask;
+
+/* ---- region and language ---- */
+const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+function apply() {
+  root.lang = lang; root.dir = L10N.rtl.includes(lang) ? 'rtl' : 'ltr'; if (L10N.own) L10N.own(lang);
+  document.querySelectorAll('[data-t]').forEach(e => { if (e.id !== 'bigT') e.textContent = T(e.dataset.t) });
+  document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', T(e.dataset.ta))); document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = T(e.dataset.tp));
+  document.querySelectorAll('.lname').forEach(e => e.textContent = L10N.names[lang]);
+  $('regN').textContent = (L10N.region ? place(L10N.region, lang) + ' | ' : '') + L10N.names[lang];
+  ['mat', 'scr', 'wag', 'ele', 'ren'].forEach((k, i) => labs[i].textContent = T(k)); $('menuH').textContent = T('menu', { n: total });
+  bigText(); showCost(); show(); open(tab); ask(); regions(); root.classList.remove('wait'); measure(); redraw();
+}
+function use(code, chosen) {
+  const go = () => { lang = code; apply(); if (chosen) { save('pearl_lang', code); save('pearl_rib', '1'); $('rib').hidden = true; history.replaceState(null, '', '#' + code) } };
+  if (TEXT[code]) { go(); return }
+  const s = document.createElement('script'); s.src = `lang/${code}.js`; s.onload = go; s.onerror = () => { root.classList.remove('wait'); if (!chosen) { lang = 'en'; apply() } }; document.head.append(s);
+}
+const regions = () => { $('rgs').innerHTML = L10N.places.map(([r, ls]) => `<div><h3 lang="${ls[0]}"><bdi>${r ? esc(place(r, r === 'IN' ? lang : ls[0])) : 'International'}</bdi></h3>${ls.map(l => `<button type="button" data-r="${r}" data-l="${l}" lang="${l}"${l === lang && (r === L10N.region || (!r && !L10N.places.some(p => p[0] === L10N.region))) ? ' aria-current="true"' : ''}>${L10N.names[l]}</button>`).join('')}</div>`).join('') };
+$('rgs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.r) { L10N.region = b.dataset.r; save('pearl_region', b.dataset.r) } $('dlg').close(); use(b.dataset.l, true) };
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => $('dlg').showModal()); $('dlgX').onclick = () => $('dlg').close(); $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close() };
+/* the bar at the top: offers another language, in that language, the way Apple's site does */
+const offer = L10N.offer; if (offer) { const R = $('ribS'); R.innerHTML = Object.keys(L10N.names).filter(l => l !== L10N.lang).map(l => `<option value="${l}">${L10N.names[l]}</option>`).join(''); R.value = offer;
+  const say2 = () => { const l = R.value, w = L10N.bar[l]; $('ribT').innerHTML = (L10N.region ? `<b>${esc(place(L10N.region, l))}</b> · ` : '') + esc(w[0]); $('ribT').lang = $('ribG').lang = l; $('ribT').dir = L10N.rtl.includes(l) ? 'rtl' : 'ltr'; $('ribG').textContent = w[1] };
+  R.onchange = say2; say2(); $('rib').hidden = false; $('ribG').onclick = () => use(R.value, true); $('ribX').onclick = () => { $('rib').hidden = true; save('pearl_rib', '1') } }
+
+/* ---- keep what a visitor typed if the page is updated while open ---- */
+const F = [...KEYS.map(k => 'k_' + k), 'buyer', 'item', 'kg', 'rate', 'make', 'ppl'], H = null;
+const back = d => { if (d && d.f) { S = Object.assign(fresh(), d.S); F.forEach(i => { if (d.f[i] != null) $(i).value = d.f[i] }) } use(L10N.lang) };
+if (H && H.snapshot) H.snapshot(() => ({ S, f: Object.fromEntries(F.map(i => [i, $(i).value])) }));
+if (H && H.ready) H.ready(back); else back(H && H.data);
+}
+</script>
+</body>
+</html>
