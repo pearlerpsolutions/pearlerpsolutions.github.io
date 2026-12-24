@@ -126,7 +126,7 @@ TEXT.en = {
 "d_msg": "Hello, I would like a demo of Pearl ERP One.",
 "ft": "Every detail, polished like a pearl.",
 "fm": "Proudly made in India",
-"lt": "Choose your region and language",
+"lt": "Choose your language",
 "lc": "Close",
 "rb": "Read this site in another language",
 "go": "Continue",
@@ -137,5 +137,7 @@ TEXT.en = {
 "cu3": "Your working hours",
 "cu4": "Your costs",
 "cu5": "Your screens",
-"fc": "Custom ERP solutions for factories"
+"fc": "Custom ERP solutions for factories",
+"lin": "India",
+"lm": "More languages"
 };
