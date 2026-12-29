@@ -1,0 +1,72 @@
+name: Enterprise Edition 1.1.0
+on:
+  push:
+    branches: [enterprise-1.1.0]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash ci-pack.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: packs, path: out, retention-days: 3, compression-level: 0}
+  windows:
+    needs: pack
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: {run: {shell: bash}}
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: packs, path: out}
+      - run: bash ci-win.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: shots-win, path: shots, retention-days: 3, if-no-files-found: ignore}
+  mac:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, arch: arm64, file: Pearl-ERP-One-Enterprise-Mac-Apple.dmg}
+          - {os: macos-15-intel, arch: x64, file: Pearl-ERP-One-Enterprise-Mac-Intel.dmg}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: packs, path: out}
+      - run: bash ci-mac.sh ${{ matrix.arch }} ${{ matrix.file }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "shots-mac-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v4
+        with: {name: "dmg-${{ matrix.arch }}", path: "${{ matrix.file }}", retention-days: 3, compression-level: 0}
+  pictures:
+    needs: [windows, mac]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: shots-*, path: pics}
+      - run: |
+          git checkout --orphan enterprise-pictures && git rm -rfq --cached . && git add -f pics
+          git -c user.name="Pearl ERP Solutions" -c user.email="pearlnonwovens@gmail.com" commit -qm "Test pictures" && git push -f origin enterprise-pictures
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: packs, path: /tmp/packs}
+      - uses: actions/download-artifact@v4
+        with: {pattern: dmg-*, path: /tmp/dmg, merge-multiple: true}
+      - run: |
+          mkdir -p download && cp /tmp/packs/*.exe /tmp/dmg/*.dmg download/ && (cd download && sha256sum *.exe *.dmg | tee SHA256.txt) && git add download
+          git -c user.name="Pearl ERP Solutions" -c user.email="pearlnonwovens@gmail.com" commit -qm "Pearl ERP One Enterprise Edition 1.1.0" && git push origin HEAD:main
