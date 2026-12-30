@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pearlerpsolutions.github.io/#org", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "logo": "https://pearlerpsolutions.github.io/img/icon-512.png", "email": "pearlnonwovens@gmail.com", "telephone": "+917252020252"}, {"@type": "WebSite", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}, "inLanguage": ["en", "mr", "gu", "bn", "kn", "ta", "hi", "ne", "si", "ur", "ar", "he"]}, {"@type": "SoftwareApplication", "name": "Pearl ERP One", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, Android, Web browser", "url": "https://pearlerpsolutions.github.io/", "description": "Custom ERP solution for factories. Pearl ERP One works out the ground cost of every kilo you make: material, scrap, wages, electricity and rent. Then you can set a selling price that covers it.", "image": "https://pearlerpsolutions.github.io/img/share.jpg?v=2", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}, {"@type": "SoftwareApplication", "name": "Pearl ERP One Enterprise Edition", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.1", "url": "https://pearlerpsolutions.github.io/#products", "downloadUrl": "https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Enterprise-Setup.exe", "image": "https://pearlerpsolutions.github.io/img/enterprise.webp", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}, {"@type": "SoftwareApplication", "name": "Pearl ERP One Traders Edition", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11, Android 7 or later", "softwareVersion": "1.0.0", "url": "https://pearlerpsolutions.github.io/#traders", "downloadUrl": "https://github.com/pearlerpsolutions/pearl-erp-one-traders/releases/latest", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "description": "For shops and traders. Bills, stock, dues and staff in one program, on your Windows PC or Android phone. No yearly code is needed.", "image": "https://pearlerpsolutions.github.io/img/traders-pc.webp", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}]}</script>
 <link rel="icon" href="logo-plate.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek.woff2?v=8" as="font" type="font/woff2" crossorigin>
-<script src="lang/region.js?v=8"></script>
+<script src="lang/region.js?v=9"></script>
 <style>
 /* Colours come from the logo: navy plate, silver-white letters, teal ERP, blue One tag. The page keeps one look in light and dark. */
 /* Indian-script and Arabic fonts hold only the letters and joined forms used in lang/*.js. New words in those files need the fonts cut again. */
@@ -324,8 +324,8 @@ svg{direction:ltr}
     <div class="ed"><h3 lang="en">Enterprise Edition</h3><span class="ver" data-t="e_v">Version 1.1</span> <a class="ver fr" href="#renew" data-t="vfree">First year free</a><p data-t="e_d">It runs on your own item list. A cycle shop sees bikes and spare parts. A bag factory sees bags and fabric rolls. Purchase, stock, orders, GST invoices and profit all follow your items.</p>
       <div class="dls"><a class="cta" href="download/Pearl-ERP-One-Enterprise-Setup.exe" download data-t="o2b">Download for Windows</a><span data-t="e_w">Windows 10 or 11, 98 MB</span></div>
       <p class="mac" data-mac hidden><span data-t="e_m">For Mac:</span><a href="download/Pearl-ERP-One-Enterprise-Mac-Apple.dmg" download hidden data-t="e_ma">Apple chip</a><a href="download/Pearl-ERP-One-Enterprise-Mac-Intel.dmg" download hidden data-t="e_mi">Intel chip</a></p>
-      <ol><li><span data-t="e_s1">Download and install it.</span></li><li><span data-t="e_s2">Open it. It shows your PC ID. Send us that on WhatsApp.</span></li><li><span data-t="e_s3">Enter the code we send. It works for one year, then you renew it.</span></li></ol>
-      <p class="ask1"><a id="wae" href="https://wa.me/917252020252" target="_blank" rel="noopener" data-t="e_a">Get your code on WhatsApp</a></p>
+      <ol><li><span data-t="e_s1">Download and install it.</span></li><li><span data-t="e_s2">Open it. It shows your PC ID. Enter that in the code form on this page.</span></li><li><span data-t="e_s3">Enter the code we send. It works for one year, then you renew it.</span></li></ol>
+      <p class="ask1"><a href="#code" data-t="e_a">Get your code</a></p>
       <p class="sm" data-t="e_n">Windows may say it does not know the maker: press More info, then Run anyway.</p><p class="sm" data-t="e_nm" data-mac hidden>On a Mac, open System Settings, then Privacy &amp; Security, and press Open Anyway.</p></div>
     <div class="win" data-tilt="w"><div class="tb" lang="en"><img loading="lazy" src="img/icon-180.png" width="180" height="180" alt=""><span>Pearl ERP One</span><i></i><svg width="58" height="12" viewBox="0 0 58 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M25 1h9.500v9.500H25zM48 1l9.500 9.500M57.500 1L48 10.500"/></svg></div><img src="img/enterprise.webp" width="1240" height="1263" loading="lazy" alt="Stock list of a sample cycle store in Pearl ERP One Enterprise Edition"></div>
   </div>
@@ -348,7 +348,13 @@ svg{direction:ltr}
 .gets{list-style:none;margin:0 0 26px;padding:0}.gets li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:19px;line-height:1.35;display:flex;gap:12px;align-items:flex-start}.gets svg{flex:none;margin-top:2px;color:#0c7d75}.ren .nt{color:var(--soft);margin-top:12px}.ren .nt b{color:var(--ink)}
 .kf{background:var(--teal);color:#0f1a26;border-radius:34px 8px 34px 8px;padding:clamp(22px,3vw,38px)}:root[dir=rtl] .kf{border-radius:8px 34px 8px 34px}.kf h3{font-size:clamp(25px,2.600vw,33px)}.kf>p{color:#12303a;margin-top:8px}
 .kf form{display:grid;gap:14px;margin-top:20px}.kf label{display:block;font-weight:600;line-height:1.3;margin-bottom:5px}.kf :is(input,textarea){display:block;width:100%;min-height:50px;padding:11px 14px;border:1.5px solid #2f7f7c;border-radius:8px;background:#fff;color:#0f1a26;font:550 17px/1.4 Anek,sans-serif;resize:vertical}.kf ::placeholder{color:#5b6b78}
-.kf .p2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.kf .sm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-top:14px;border-top:1.5px solid #2f7f7c;font-weight:650}.kf .sm b{font-size:21px}.kf .er{color:#7a1410;font-weight:700}.kf .er:empty{display:none}.kf .cta{justify-self:start;background:#0f1c2b}.kf .cta:hover{background:#22354d}
+.kf .p2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.kf .sm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding-top:14px;border-top:1.5px solid #2f7f7c;font-weight:650}.kf .sm b{font-size:21px}.kf .er{color:#7a1410;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#3f9c97;border-radius:10px;padding:4px;gap:4px}.kf .seg label{margin:0;position:relative;display:grid}.kf .seg input{position:absolute;inset:0;width:100%;min-height:0;height:100%;opacity:0;margin:0;cursor:pointer}.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:7px;font-weight:650;text-align:center;line-height:1.2}.seg input:checked+span{background:#fff}.seg input:focus-visible+span{outline:3px solid #0f1c2b;outline-offset:2px}
+.kf .ap{display:flex;gap:8px}.kf .ap button{flex:none;min-height:50px;padding:8px 16px;border:1.5px solid #0f1c2b;border-radius:8px;background:none;color:#0f1a26;font:650 17px/1.2 Anek,sans-serif;cursor:pointer}.kf .ap button:hover{background:#0f1c2b;color:#fff}
+.kf .bt{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.kf button.cta{border:0;font-family:inherit;cursor:pointer}.kf button:disabled{opacity:.6;cursor:default}.kf .wl{border:0;background:none;color:#0f1a26;font:650 18px/1.3 Anek,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:12px 0;cursor:pointer}
+#kpay,#kst{margin-top:20px;display:grid;gap:16px}.kf h4{font-size:clamp(23px,2.300vw,29px);font-weight:700;line-height:1.25;margin:0;outline:0}.kf .qr{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px;align-items:center}.kf .qr p{margin-top:8px}.kf .to{font-weight:650;overflow-wrap:anywhere;color:#12303a}:root[dir=rtl] .kf .to{text-align:right}#kqr{background:#fff;border-radius:12px;aspect-ratio:1;overflow:hidden}#kqr svg{display:block;width:100%;height:100%}#kup{display:none}@media(pointer:coarse){#kup{display:inline-block}}.kf #kpay[hidden],.kf #kst[hidden]{display:none}
+.kf code{display:block;background:#0f1c2b;color:#fff;border-radius:10px;padding:16px;font:600 15px/1.7 ui-monospace,Consolas,Menlo,monospace;overflow-wrap:anywhere;user-select:all;text-align:left}
+@media(max-width:480px){.kf .qr{grid-template-columns:1fr}#kqr{max-width:250px}}.kf .er:empty{display:none}.kf .cta{justify-self:start;background:#0f1c2b}.kf .cta:hover{background:#22354d}
 @media(max-width:860px){.plans{grid-template-columns:1fr}.plan{border-inline-start:0;border-top:1px solid var(--line)}.plan:first-child{border-top:0}.plan.on{transform:translate(-4px,-4px)}.ren{grid-template-columns:1fr}.plan .ef:empty{display:none}}
 @media(max-width:480px){.kf .p2{grid-template-columns:1fr}}
 </style>
@@ -363,15 +369,24 @@ svg{direction:ltr}
   <div class="ren">
     <div><ul class="gets"><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.200 5.200L20 6.800"/></svg><span data-t="w1">Every screen, report and invoice</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.200 5.200L20 6.800"/></svg><span data-t="w2">New versions at no extra cost</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.200 5.200L20 6.800"/></svg><span data-t="w3">Works without internet</span></li><li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.500l5.200 5.200L20 6.800"/></svg><span data-t="w4">Help on WhatsApp</span></li></ul>
       <p class="nt"><b data-t="vear">Renew before your last day and get 1 extra month.</b></p><p class="nt" data-t="vlap">When a code ends, the program stops until you renew. Your records stay on your computer, and you can still save a copy of them.</p><p class="nt" data-t="vind">These prices are for India. In another country, ask us on WhatsApp.</p></div>
-    <div class="kf"><h3 data-t="keyh">Get your code or renew it</h3><p data-t="kp">Send this on WhatsApp and we send your free code. When you renew, we tell you how to pay.</p>
+    <div class="kf" id="code"><h3 data-t="keyh">Get your code or renew it</h3><p id="kin" data-t="kp">Fill this in. When we approve it, your code shows here and also comes by email.</p>
       <form id="kform" novalidate>
+        <div class="seg"><label><input type="radio" name="kind" value="free" checked><span data-t="vfree">First year free</span></label><label><input type="radio" name="kind" value="renew"><span data-t="g_r">Renew</span></label></div>
         <div><label for="kco" data-t="kc">Company name</label><input id="kco" maxlength="100" autocomplete="organization"></div>
         <div class="p2"><div><label for="kpc" data-t="kk">PC ID, shown in the program</label><input id="kpc" maxlength="14" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXXX-XXXXX" dir="ltr"></div>
-        <div><label for="kgs" data-t="kg">GSTIN, if you have one</label><input id="kgs" maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"></div></div>
+        <div><label for="kph" data-t="g_ph">WhatsApp number</label><input id="kph" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr"></div></div>
+        <div><label for="kem" data-t="g_em">Email, to get the code there too</label><input id="kem" type="email" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" dir="ltr"></div>
+        <div class="p2"><div><label for="kgs" data-t="kg">GSTIN, if you have one</label><input id="kgs" maxlength="15" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"></div>
+        <div id="kcw" hidden><label for="kcp" data-t="g_cp">Coupon, if you have one</label><div class="ap"><input id="kcp" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr"><button type="button" id="kap" data-t="g_ap">Apply</button></div></div></div>
         <div class="sm"><span id="ksum"></span><b id="ktot"></b></div>
-        <p class="er" id="kerr" role="status"></p>
-        <a class="cta" id="kgo" href="https://wa.me/917252020252" target="_blank" rel="noopener" data-t="kb">Send on WhatsApp</a>
-      </form></div>
+        <p class="er" id="kerr" role="alert"></p>
+        <div class="bt"><button class="cta" id="kgo">Send request</button><a class="wl" id="kwa" href="https://wa.me/917252020252" target="_blank" rel="noopener" data-t="kb" hidden>Send on WhatsApp</a></div>
+      </form>
+      <div id="kpay" hidden><div class="qr"><div id="kqr" role="img" aria-label="UPI QR code"></div><div><h4 id="kpt" tabindex="-1"></h4><p data-t="g_scan">Scan with Paytm or any UPI app</p><p class="to" id="kto" dir="ltr"></p><a class="wl" id="kup" data-t="g_upi">Pay in your UPI app</a></div></div>
+        <div><label for="krf" data-t="g_ref">Payment reference number (UTR), shown in your app after you pay</label><input id="krf" maxlength="40" autocomplete="off" spellcheck="false" dir="ltr"></div>
+        <p class="er" id="kper" role="alert"></p>
+        <div class="bt"><button type="button" class="cta" id="kpd" data-t="g_paid">I have paid</button><button type="button" class="wl" id="kbk" data-t="g_back">Back</button><a class="wl" id="kwb" href="https://wa.me/917252020252" target="_blank" rel="noopener" data-t="kb" hidden>Send on WhatsApp</a></div></div>
+      <div id="kst" aria-live="polite" hidden><h4 id="ksh" tabindex="-1"></h4><p id="ksp"></p><p id="ksn" hidden></p><code id="ksc" dir="ltr" hidden></code><div class="bt"><button type="button" class="cta" id="kcy" hidden></button><a class="wl" id="kwc" href="https://wa.me/917252020252" target="_blank" rel="noopener"></a><button type="button" class="wl" id="knw" data-t="g_new">New request</button></div></div></div>
   </div>
 </div></section>
 
@@ -436,7 +451,7 @@ dialog{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-height:min(86
 </style>
 <dialog id="dlg" aria-labelledby="dlgH"><div class="dl"><header><h2 id="dlgH" data-t="lt">Choose your language</h2><button type="button" class="x" id="dlgX" data-ta="lc" aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header><div class="rg" id="rgs"></div></div></dialog>
 
-<script src="lang/en.js?v=8"></script>
+<script src="lang/en.js?v=9"></script>
 <script src="pearl.js?v=1"></script>
 <script>
 {
@@ -597,20 +612,64 @@ $('idx').innerHTML = [[4], [1], [2, 3], [0]].map(c => `<div>${c.map(i => list(ME
 const ask = () => { const m = $('make').value.trim(), P = L10N.at ? place(L10N.at, 'en') : ''; $('wa').href = 'https://wa.me/917252020252?text=' + encodeURIComponent(`${T('d_msg')}\n\n(Makes: ${m || '-'}. Users: ${$('ppl').value}. Language: ${L10N.eng[lang]}.${P ? ` Country: ${P}.` : ''})`) };
 $('make').oninput = $('ppl').onchange = ask;
 
-/* ---- prices and renewal: the first year is free, later prices are before GST. The request goes to WhatsApp; codes are made only in the owner's private Licence Desk ---- */
-const inr = n => iso('₹' + n.toLocaleString('en-IN')), firm = () => $('kco').value.trim().replace(/\s+/g, ' ');
+/* ---- prices, codes and renewal: the first year is free, later prices are before GST. A request goes to a small service in the owner's Cloudflare account. He approves it in his private Licence Desk, which alone can make codes, and the code is then read back here. If the service can't be reached, the same details go to WhatsApp ---- */
+const API = 'https://keys.pearlerpsolutions.workers.dev', inr = n => iso('₹' + n.toLocaleString('en-IN')), firm = () => $('kco').value.trim().replace(/\s+/g, ' ');
 // the last two characters of a PC ID check the first eight, so a slip is caught before it is sent
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', pcClean = s => s.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, ''); let pcOk = true;
 async function pcTest(c) { if (!c) return true; if (c.length !== 10 || [...c].some(x => ABC.indexOf(x) < 0)) return false; if (!window.crypto || !crypto.subtle) return true; let b = 0, v = 0; const o = [99, 104, 107]; for (const x of c.slice(0, 8)) { v = v << 5 | ABC.indexOf(x); b += 5; if (b >= 8) { o.push(v >>> b - 8 & 255); b -= 8 } v &= (1 << b) - 1 } const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(o))); return ABC[h[0] & 31] + ABC[h[1] & 31] === c.slice(8) }
+const api = async (p, b) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { const r = await fetch(API + p, { signal: c.signal, ...(b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}) }), j = await r.json(); if (!r.ok) throw { e: j.e || 'error' }; return j } catch (x) { throw x && x.e ? x : { e: 'net' } } finally { clearTimeout(t) } };
+let CF = null, coup = null, sent = null, seen = null, kwt = 0, kerr = '', kper = ''; const PR = { price: 5000, gst: 18, upi: '', payee: '' };
+const kind = () => document.querySelector('[name=kind]:checked').value, conf = () => CF ? Promise.resolve(CF) : api('/cfg').then(c => CF = c), pcText = () => { const c = pcClean($('kpc').value); return c.length === 10 ? c.slice(0, 5) + '-' + c.slice(5) : c };
+const bill = () => { const c = CF || PR, net = Math.round(c.price * (100 - (coup ? coup.pct : 0)) / 100), gst = Math.round(net * c.gst / 100); return { net, gst, amt: net + gst } };
+const mine = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem('pearl_req')); if (v) localStorage.setItem('pearl_req', JSON.stringify(v)); else localStorage.removeItem('pearl_req') } catch (e) {} return null };
+/* details for the team are in English, whatever the visitor's language */
+const waText = (first, o) => 'https://wa.me/917252020252?text=' + encodeURIComponent([first, '', 'Company: ' + (o.company || ''), o.pc && 'PC ID: ' + o.pc, o.kind === 'renew' ? 'Renewal' + (o.amt ? ', Rs. ' + o.amt.toLocaleString('en-IN') : '') : 'Free first year', o.coupon && 'Coupon: ' + o.coupon, o.ref && 'Payment reference: ' + o.ref, o.email && 'Email: ' + o.email, o.gstin && 'GSTIN: ' + o.gstin].filter((l, i) => l || i === 1).join('\n'));
+const now = () => ({ company: firm(), pc: pcText(), phone: $('kph').value.trim(), email: $('kem').value.trim(), gstin: $('kgs').value, kind: kind(), coupon: kind() === 'renew' && coup ? coup.code : '', amt: kind() === 'renew' ? bill().amt : 0, ref: $('krf').value.trim() });
+const err = (k, wa) => { kerr = k; $('kerr').textContent = k ? T(k) : ''; $('kwa').hidden = !wa; if (wa) $('kwa').href = waText('Hello, I want a code for Pearl ERP One Enterprise Edition.', now()) };
+const perr = (k, wa) => { kper = k; $('kper').textContent = k ? T(k) : ''; $('kwb').hidden = !wa; if (wa) $('kwb').href = waText('Hello, I have paid for Pearl ERP One Enterprise Edition.', now()) };
+const day = i => { const p = String(i || '').split('-'); return p.length === 3 ? iso(p.reverse().join('-\u2060')) : '' };
 function prices() {
   document.querySelectorAll('.plan .p0').forEach(b => b.textContent = inr(0)); document.querySelectorAll('[data-from]').forEach(e => e.textContent = T('vthen', { x: inr(+e.dataset.from) }));
-  $('ksum').textContent = 'Enterprise Edition: ' + T('vfree'); $('ktot').textContent = inr(0);
-  const gs = $('kgs').value, c = pcClean($('kpc').value);
-  $('kgo').href = 'https://wa.me/917252020252?text=' + encodeURIComponent(['Hello, I want a code for Pearl ERP One Enterprise Edition.', '', 'Company: ' + firm(), c && 'PC ID: ' + (c.length === 10 ? c.slice(0, 5) + '-' + c.slice(5) : c), gs && 'GSTIN: ' + gs].filter((l, i) => l || i === 1).join('\n'));
+  const r = kind() === 'renew', b = bill(); $('kcw').hidden = !r;
+  $('ksum').textContent = r ? 'Enterprise Edition: ' + (coup ? T('g_ok', { p: coup.pct }) + ', ' : '') + inr(b.net) + (b.gst ? ' + GST ' + inr(b.gst) : '') : 'Enterprise Edition: ' + T('vfree'); $('ktot').textContent = inr(r ? b.amt : 0);
+  $('kgo').textContent = r && b.amt && CF && CF.upi ? T('g_pay', { x: inr(b.amt) }) : T('g_send');
+  $('kerr').textContent = kerr ? T(kerr) : ''; $('kper').textContent = kper ? T(kper) : ''; $('kpt').textContent = T('g_pay', { x: inr(b.amt) }); if (seen) paint();
 }
-$('kco').oninput = () => { $('kerr').textContent = ''; prices() }; $('kgs').oninput = () => { $('kgs').value = $('kgs').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); prices() };
-$('kpc').oninput = async () => { $('kerr').textContent = ''; prices(); const v = $('kpc').value, r = await pcTest(pcClean(v)); if (v === $('kpc').value) { pcOk = r; if (!r && pcClean(v).length >= 10) $('kerr').textContent = T('kbad') } };
-$('kform').onsubmit = e => e.preventDefault(); $('kgo').onclick = e => { const bad = !firm() ? 'kname' : !pcOk ? 'kbad' : ''; if (bad) { e.preventDefault(); $('kerr').textContent = T(bad); $(bad === 'kname' ? 'kco' : 'kpc').focus() } };
+const step = s => { $('kform').hidden = $('kin').hidden = s !== 'form'; $('kpay').hidden = s !== 'pay'; $('kst').hidden = s !== 'st' }, look = id => { $(id).focus({ preventScroll: true }); const r = $('code').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) $('code').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }) };
+async function apply2() { const c = pcClean($('kcp').value); coup = null; err(''); if (!c) { prices(); return true } $('kap').disabled = true; try { const r = await api('/coupon', { c }); coup = { code: c, pct: r.pct } } catch (x) { err(x.e === 'coupon' ? 'g_no' : x.e === 'busy' ? 'g_many' : 'g_net', x.e !== 'coupon') } $('kap').disabled = false; prices(); return !!coup }
+async function qr() {
+  const b = bill(), u = 'upi://pay?pa=' + CF.upi + '&pn=' + encodeURIComponent(CF.payee) + '&am=' + b.amt.toFixed(2) + '&cu=INR&tn=' + encodeURIComponent('Pearl ERP ' + pcText()); $('kup').href = u; $('kto').textContent = (CF.payee ? CF.payee + ', ' : '') + CF.upi;
+  if (!window.qrcode) await new Promise((y, n) => { const s = document.createElement('script'); s.src = 'qr.js'; s.onload = y; s.onerror = () => n({ e: 'net' }); document.head.append(s) });
+  const q = window.qrcode(0, 'M'); q.addData(u); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`; $('kqr').innerHTML = `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
+}
+async function send(fail) {
+  const o = now(); try { const r = await api('/req', o); sent = { id: r.id, company: o.company, pc: o.pc, kind: o.kind, amt: r.amt, coupon: o.coupon, ref: o.ref }; mine(sent); seen = { status: 'new', kind: o.kind }; err(''); perr(''); step('st'); paint(); look('ksh'); watch(6000); return }
+  catch (x) { const k = { coupon: 'g_no', busy: 'g_many', ref: 'g_brf', pc: 'kbad', company: 'kname', phone: 'g_bph', email: 'g_bem' }[x.e] || 'g_net'; if (x.e === 'coupon') coup = null; if (x.e !== 'ref' && !['g_net', 'g_many'].includes(k)) { step('form'); prices(); err(k); return } fail(k, k === 'g_net' || k === 'g_many') }
+}
+/* the request as it stands now */
+function paint() {
+  const s = seen.status, ok = s === 'done', no = s === 'no'; $('ksh').textContent = T(ok ? 'g_d' : no ? 'g_x' : 'g_w');
+  $('ksp').textContent = ok ? T('g_d2', { a: day(seen.dfrom), b: day(seen.dto) }) : no ? T('g_x2') : T('g_w2'); $('ksn').hidden = !(no && seen.note) && !(s === 'new' && sent.amt && !sent.ref); $('ksn').textContent = no ? seen.note || '' : T('g_nu');
+  $('ksc').hidden = $('kcy').hidden = !ok; $('ksc').textContent = ok ? seen.code : ''; $('kcy').textContent = T('g_copy'); $('kwc').hidden = ok; $('kwc').textContent = T(no ? 'kb' : 'g_tell'); $('kwc').href = waText(no ? 'Hello, my request for a Pearl ERP One code was not approved.' : 'Hello, I sent a request for a Pearl ERP One Enterprise Edition code.', sent); $('knw').hidden = s === 'new';
+}
+async function check() { try { const r = await api('/req/' + sent.id); if (!seen || r.status !== seen.status) { seen = r; step('st'); paint() } return r.status === 'new' } catch (x) { if (x.e === 'none') { mine(null); sent = seen = null; step('form'); return false } return true } }
+function watch(ms) { clearTimeout(kwt); kwt = setTimeout(async () => { if (document.hidden) { watch(ms); return } if (sent && await check()) watch(Math.min(ms * 1.15, 6e4)) }, ms) }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && sent && seen && seen.status === 'new') watch(500) });
+$('kco').oninput = $('kph').oninput = $('kem').oninput = () => err(''); $('kgs').oninput = () => { $('kgs').value = $('kgs').value.toUpperCase().replace(/[^A-Z0-9]/g, '') };
+$('kpc').oninput = async () => { err(''); const v = $('kpc').value, r = await pcTest(pcClean(v)); if (v === $('kpc').value) { pcOk = r; if (!r && pcClean(v).length >= 10) err('kbad') } };
+document.querySelectorAll('[name=kind]').forEach(i => i.onchange = () => { err(''); prices(); if (kind() === 'renew') conf().then(prices, () => {}) }); $('kcp').oninput = () => { if (coup) { coup = null; prices() } err('') }; $('kap').onclick = () => apply2(); $('kcp').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); apply2() } };
+$('kform').onsubmit = async e => {
+  e.preventDefault(); if ($('kgo').disabled) return; const c = pcClean($('kpc').value), stop = (k, id) => { err(k); $(id).focus() };
+  if (!firm()) return stop('kname', 'kco'); if (!c || !(pcOk = await pcTest(c))) return stop('kbad', 'kpc'); if ($('kph').value.replace(/\D/g, '').length < 10) return stop('g_bph', 'kph'); if ($('kem').value.trim() && !/^[^\s@"',;:()]+@[^\s@"',;:()]+\.[a-z]{2,}$/i.test($('kem').value.trim())) return stop('g_bem', 'kem');
+  err(''); $('kgo').disabled = true;
+  try { if (kind() === 'renew') { if ($('kcp').value.trim() && !coup && !await apply2()) return; await conf(); prices(); if (CF.upi && bill().amt) { await qr(); perr(''); step('pay'); look('kpt'); return } $('krf').value = '' } await send(err) } catch (x) { err('g_net', 1) } finally { $('kgo').disabled = false }
+};
+$('kbk').onclick = () => { step('form'); look('kgo') }; $('krf').oninput = () => perr(''); $('krf').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('kpd').click() } };
+$('kpd').onclick = async () => { if ($('krf').value.replace(/[^\w-]/g, '').length < 6) { perr('g_brf'); $('krf').focus(); return } perr(''); $('kpd').disabled = true; await send(perr); $('kpd').disabled = false };
+$('kcy').onclick = async () => { try { await navigator.clipboard.writeText(seen.code); $('kcy').textContent = T('g_cpd') } catch (e) { const r = document.createRange(); r.selectNodeContents($('ksc')); const s = getSelection(); s.removeAllRanges(); s.addRange(r) } };
+$('knw').onclick = () => { if (!firm()) $('kco').value = sent.company || ''; if (!$('kpc').value) { $('kpc').value = sent.pc || ''; pcOk = true } if (seen.status === 'done') document.querySelector('[name=kind][value=renew]').click(); mine(null); clearTimeout(kwt); sent = seen = coup = null; $('kcp').value = $('krf').value = ''; step('form'); prices(); look('kco') };
+/* someone who sent a request on this device sees where it stands when they come back */
+sent = mine(); if (sent && /^[0-9A-Z]{26}$/.test(sent.id || '')) { seen = { status: 'new', kind: sent.kind }; step('st'); check().then(w => { if (w) watch(8000) }) } else sent = null;
 
 /* ---- region and language ---- */
 fetch('download/SHA256.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => { let any = 0; document.querySelectorAll('.mac a').forEach(a => { a.hidden = !t.includes(a.getAttribute('href').split('/').pop()); if (!a.hidden) any = 1 }); if (any) document.querySelectorAll('[data-mac]').forEach(e => e.hidden = false) }).catch(() => {});
@@ -620,7 +679,6 @@ const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
 const fit = () => { for (const s of [1, .92, .84, .76, .68, .6]) { root.style.setProperty('--hs', s); if (!wide.matches || $('say').offsetHeight <= $('stage').offsetHeight - 40) break } }; new ResizeObserver(fit).observe($('stage')); if (document.fonts) document.fonts.addEventListener('loadingdone', () => { fit(); seat() }); new ResizeObserver(() => seat()).observe($('line'));
 function apply() {
   root.lang = lang; root.dir = L10N.rtl.includes(lang) ? 'rtl' : 'ltr'; if (L10N.own) L10N.own(lang);
-  $('wae').href = 'https://wa.me/917252020252?text=' + encodeURIComponent(T('e_msg'));
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = T(e.dataset.t));
   document.querySelectorAll('[data-ta]').forEach(e => e.setAttribute('aria-label', T(e.dataset.ta))); document.querySelectorAll('[data-tp]').forEach(e => e.placeholder = T(e.dataset.tp));
   document.querySelectorAll('.lname').forEach(e => e.textContent = L10N.names[lang]);
@@ -631,7 +689,7 @@ function apply() {
 function use(code, chosen) {
   const go = () => { lang = code; apply(); if (chosen) { save('pearl_lang', code); save('pearl_rib', '1'); $('rib').hidden = true; history.replaceState(null, '', '#' + code) } };
   if (TEXT[code]) { go(); return }
-  const s = document.createElement('script'); s.src = `lang/${code}.js?v=8`; s.onload = go; s.onerror = () => { root.classList.remove('wait'); if (!chosen) { lang = 'en'; apply() } }; document.head.append(s);
+  const s = document.createElement('script'); s.src = `lang/${code}.js?v=9`; s.onload = go; s.onerror = () => { root.classList.remove('wait'); if (!chosen) { lang = 'en'; apply() } }; document.head.append(s);
 }
 const regions = () => { const intl = !L10N.known(L10N.region), all = Object.keys(L10N.names), tile = (l, big, small, on) => `<button type="button" data-l="${l}"${big === 'International' ? ' data-int="1"' : ''}${on ? ' aria-current="true"' : ''}><b lang="${l}">${big}</b><span lang="en" dir="ltr">${small}</span></button>`;
   const one = l => tile(l, L10N.names[l], L10N.note[l] || L10N.eng[l], l === lang && !(l === 'en' && intl));
