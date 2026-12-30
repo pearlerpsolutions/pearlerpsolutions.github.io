@@ -207,7 +207,7 @@ TEXT.en = {
 "g_pay": "Pay {x}",
 "g_scan": "Scan with Paytm or any UPI app",
 "g_upi": "Pay in your UPI app",
-"g_ref": "Payment reference number (UTR), shown in your app after you pay",
+"g_ref": "12-digit payment number (UTR), shown in your app after you pay",
 "g_paid": "I have paid",
 "g_back": "Back",
 "g_w": "Request sent",
@@ -223,7 +223,7 @@ TEXT.en = {
 "g_net": "This did not go through. Send it on WhatsApp instead.",
 "g_bph": "Enter your WhatsApp number.",
 "g_bem": "Check the email address.",
-"g_brf": "Enter the payment reference number.",
+"g_brf": "Enter the 12-digit UTR from your payment app. It has numbers only.",
 "g_nu": "We will tell you on WhatsApp how to pay.",
 "g_many": "Too many tries. Wait an hour, or write to us on WhatsApp."
 };
