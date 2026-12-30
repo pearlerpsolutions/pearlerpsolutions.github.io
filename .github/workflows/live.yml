@@ -1,0 +1,13 @@
+name: Live download check
+on: {push: {branches: [enterprise-live]}}
+permissions: {contents: read}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://pearlerpsolutions.github.io
+          curl -fsS $B/download/SHA256.txt -o SHA256.txt; cat SHA256.txt
+          for f in $(awk '{print $2}' SHA256.txt); do curl -fsS -o "$f" -w "%{http_code} %{size_download} bytes %{time_total}s %{content_type} $f\n" "$B/download/$f"; done
+          sha256sum -c SHA256.txt
+          curl -fsS $B/ | grep -o 'href="download/[^"]*"'; for l in en mr gu bn kn ta hi ne si ur ar he; do curl -fsS "$B/lang/$l.js?v=9" | grep -c '"e_nm"' | tr '\n' ' '; done
