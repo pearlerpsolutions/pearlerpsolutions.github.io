@@ -155,5 +155,15 @@ TEXT.en = {
 "e_a": "Get your code on WhatsApp",
 "e_n": "Windows may say it does not know the maker: press More info, then Run anyway.",
 "e_nm": "On a Mac, open System Settings, then Privacy & Security, and press Open Anyway.",
-"e_msg": "Hello, I have installed Pearl ERP One Enterprise Edition. My PC ID is: "
+"e_msg": "Hello, I have installed Pearl ERP One Enterprise Edition. My PC ID is: ",
+"tr_v": "Open source",
+"tr_d": "For shops and traders. Bills, stock, dues and staff in one program, on your Windows PC or Android phone. No yearly code is needed.",
+"tr_4": "Money to collect and money to pay, by due date",
+"tr_1": "Sale, purchase, receipt, payment, credit and debit notes, and GST bills",
+"tr_2": "Items, purchase and sales orders, and challans that show as pending until you bill them",
+"tr_3": "Staff in and out time, overtime and advances",
+"tr_b": "Download for Android",
+"tr_n": "Windows and Android may say they do not know the maker. On Windows, press More info, then Run anyway. On Android, allow installing from your browser.",
+"tr_k": "Each device keeps its own records, so take a backup often.",
+"tr_c": "See the source code"
 };
