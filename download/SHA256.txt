@@ -1,1 +1,2 @@
 a95d1ef560ec9a480ab938d1fceb83e75c1233ebcbbaa794ddb9837ffdfeb895  Pearl-ERP-One-Enterprise-Setup.exe
+52aeefd314bed5c13d7d9d26b4cb02d77b6605fd9a1310c07e460560aafb447e  Pearl-ERP-One-Enterprise-Mac-Intel.dmg
