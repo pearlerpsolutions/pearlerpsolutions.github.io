@@ -4,6 +4,7 @@ on:
     branches: [enterprise-1.1.0]
 permissions:
   contents: write
+  pages: write
 jobs:
   pack:
     runs-on: ubuntu-latest
@@ -23,11 +24,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: packs, path: out}
       - run: bash ci-win.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: shots-win, path: shots, retention-days: 3, if-no-files-found: ignore}
-  mac:
-    needs: pack
+      - run: bash ci-put.sh out/Pearl-ERP-One-Enterprise-Setup.exe
+        env: {GH_TOKEN: "${{ github.token }}"}
+  mac1:
+    needs: [pack]
     strategy:
       fail-fast: false
       matrix:
@@ -38,16 +38,99 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - id: have
+        run: git ls-remote -q origin main; git fetch -q --depth 1 --filter=blob:none origin main && git ls-tree --name-only FETCH_HEAD download/ | grep -q "${{ matrix.file }}" && echo "yes=1" >> "$GITHUB_OUTPUT" || true
       - uses: actions/download-artifact@v4
+        if: steps.have.outputs.yes != '1'
         with: {name: packs, path: out}
       - run: bash ci-mac.sh ${{ matrix.arch }} ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+      - run: bash ci-put.sh ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+        env: {GH_TOKEN: "${{ github.token }}"}
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "shots-mac-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
+        if: always() && steps.have.outputs.yes != '1'
+        with: {name: "shots-mac1-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
+  mac2:
+    needs: [pack, mac1]
+    if: always() && needs.pack.result == 'success' && needs.mac1.result != 'success' && needs.mac1.result != 'skipped'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-latest, arch: arm64, file: Pearl-ERP-One-Enterprise-Mac-Apple.dmg}
+          - {os: macos-15-intel, arch: x64, file: Pearl-ERP-One-Enterprise-Mac-Intel.dmg}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - id: have
+        run: git ls-remote -q origin main; git fetch -q --depth 1 --filter=blob:none origin main && git ls-tree --name-only FETCH_HEAD download/ | grep -q "${{ matrix.file }}" && echo "yes=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/download-artifact@v4
+        if: steps.have.outputs.yes != '1'
+        with: {name: packs, path: out}
+      - run: bash ci-mac.sh ${{ matrix.arch }} ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+      - run: bash ci-put.sh ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+        env: {GH_TOKEN: "${{ github.token }}"}
       - uses: actions/upload-artifact@v4
-        with: {name: "dmg-${{ matrix.arch }}", path: "${{ matrix.file }}", retention-days: 3, compression-level: 0}
+        if: always() && steps.have.outputs.yes != '1'
+        with: {name: "shots-mac2-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
+  mac3:
+    needs: [pack, mac2]
+    if: always() && needs.pack.result == 'success' && needs.mac2.result != 'success' && needs.mac2.result != 'skipped'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-26, arch: arm64, file: Pearl-ERP-One-Enterprise-Mac-Apple.dmg}
+          - {os: macos-15-intel, arch: x64, file: Pearl-ERP-One-Enterprise-Mac-Intel.dmg}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - id: have
+        run: git ls-remote -q origin main; git fetch -q --depth 1 --filter=blob:none origin main && git ls-tree --name-only FETCH_HEAD download/ | grep -q "${{ matrix.file }}" && echo "yes=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/download-artifact@v4
+        if: steps.have.outputs.yes != '1'
+        with: {name: packs, path: out}
+      - run: bash ci-mac.sh ${{ matrix.arch }} ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+      - run: bash ci-put.sh ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.have.outputs.yes != '1'
+        with: {name: "shots-mac3-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
+  mac4:
+    needs: [pack, mac3]
+    if: always() && needs.pack.result == 'success' && needs.mac3.result != 'success' && needs.mac3.result != 'skipped'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15, arch: arm64, file: Pearl-ERP-One-Enterprise-Mac-Apple.dmg}
+          - {os: macos-15-intel, arch: x64, file: Pearl-ERP-One-Enterprise-Mac-Intel.dmg}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - id: have
+        run: git ls-remote -q origin main; git fetch -q --depth 1 --filter=blob:none origin main && git ls-tree --name-only FETCH_HEAD download/ | grep -q "${{ matrix.file }}" && echo "yes=1" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/download-artifact@v4
+        if: steps.have.outputs.yes != '1'
+        with: {name: packs, path: out}
+      - run: bash ci-mac.sh ${{ matrix.arch }} ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+      - run: bash ci-put.sh ${{ matrix.file }}
+        if: steps.have.outputs.yes != '1'
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.have.outputs.yes != '1'
+        with: {name: "shots-mac4-${{ matrix.arch }}", path: shots, retention-days: 3, if-no-files-found: ignore}
   pictures:
-    needs: [windows, mac]
+    needs: [mac1, mac2, mac3, mac4]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -57,16 +140,3 @@ jobs:
       - run: |
           git checkout --orphan enterprise-pictures && git rm -rfq --cached . && git add -f pics
           git -c user.name="Pearl ERP Solutions" -c user.email="pearlnonwovens@gmail.com" commit -qm "Test pictures" && git push -f origin enterprise-pictures
-  publish:
-    needs: [windows, mac]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: {ref: main}
-      - uses: actions/download-artifact@v4
-        with: {name: packs, path: /tmp/packs}
-      - uses: actions/download-artifact@v4
-        with: {pattern: dmg-*, path: /tmp/dmg, merge-multiple: true}
-      - run: |
-          mkdir -p download && cp /tmp/packs/*.exe /tmp/dmg/*.dmg download/ && (cd download && sha256sum *.exe *.dmg | tee SHA256.txt) && git add download
-          git -c user.name="Pearl ERP Solutions" -c user.email="pearlnonwovens@gmail.com" commit -qm "Pearl ERP One Enterprise Edition 1.1.0" && git push origin HEAD:main
