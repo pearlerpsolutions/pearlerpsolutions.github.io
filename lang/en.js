@@ -139,5 +139,21 @@ TEXT.en = {
 "cu5": "Your screens",
 "fc": "Custom ERP solutions for factories",
 "lin": "India",
-"lm": "More languages"
+"lm": "More languages",
+"n7": "Products",
+"e_l": "Pearl ERP One on your own computer. It works without internet, and your records stay with you.",
+"e_v": "Version 1.1",
+"e_d": "It runs on your own item list. A cycle shop sees bikes and spare parts. A bag factory sees bags and fabric rolls. Purchase, stock, orders, GST invoices and profit all follow your items.",
+"o2b": "Download for Windows",
+"e_w": "Windows 10 or 11, 98 MB",
+"e_m": "For Mac:",
+"e_ma": "Apple chip",
+"e_mi": "Intel chip",
+"e_s1": "Download and install it.",
+"e_s2": "Open it. It shows your PC ID. Send us that on WhatsApp.",
+"e_s3": "Enter the code we send. It works for one year, then you renew it.",
+"e_a": "Get your code on WhatsApp",
+"e_n": "Windows may say it does not know the maker: press More info, then Run anyway.",
+"e_nm": "On a Mac, open System Settings, then Privacy & Security, and press Open Anyway.",
+"e_msg": "Hello, I have installed Pearl ERP One Enterprise Edition. My PC ID is: "
 };
