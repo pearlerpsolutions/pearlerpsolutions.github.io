@@ -421,7 +421,7 @@ footer .fe{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 30px;align-item
   <div class="fb"><img src="logo.svg" alt="Pearl ERP One" width="1256" height="676"><p data-t="ft">Every detail, polished like a pearl.</p></div>
   <div><h3 data-t="n7">Products</h3><a href="#products" lang="en">Enterprise Edition</a><a href="#traders" lang="en">Traders Edition</a><a href="#renew" lang="en">Hospitality Edition</a><a href="#custom" data-t="v3h">Made for your factory</a><a href="#renew" data-t="n6">Price</a></div>
   <div><h3 lang="en">Pearl ERP One</h3><a href="#cost" data-t="n1">Your cost</a><a href="#screens" data-t="n2">Screens</a><a href="#accounts" data-t="n3">Accounts</a><a href="#questions" data-t="n4">Questions</a></div>
-  <div><h3 lang="en">Pearl ERP Solutions</h3><a href="https://wa.me/917252020252" target="_blank" rel="noopener"><bdi dir="ltr">WhatsApp 72520 20252</bdi></a><a href="mailto:pearlnonwovens@gmail.com"><bdi dir="ltr">pearlnonwovens@gmail.com</bdi></a><a href="#demo" data-t="demo">Book a demo</a></div>
+  <div><h3 lang="en">Pearl ERP Solutions</h3><a href="https://wa.me/917252020252" target="_blank" rel="noopener"><bdi dir="ltr">WhatsApp 72520 20252</bdi></a><a href="mailto:pearlnonwovens@gmail.com"><bdi dir="ltr">pearlnonwovens<wbr>@gmail.com</bdi></a><a href="#demo" data-t="demo">Book a demo</a></div>
   <div class="fe"><span><span data-t="fc">Custom ERP solutions for factories</span>. <span data-t="fm">Proudly made in India</span> <svg class="fg" width="24" height="16" viewBox="0 0 30 20" role="img" aria-label="Flag of India"><rect width="30" height="7" fill="#FF9933"/><rect y="7" width="30" height="6" fill="#fff"/><rect y="13" width="30" height="7" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".6"/><circle cx="15" cy="10" r=".5" fill="#000080"/></svg></span><button type="button" class="reg" data-lang><span id="regN"></span></button></div>
 </div></footer>
 
@@ -520,6 +520,11 @@ const along = () => Math.max(0, Math.min(.9999, (68 - flr.getBoundingClientRect(
 steps.forEach((e, i) => e.firstElementChild.onclick = () => { if (!flr.classList.contains('flat')) scrollTo({ top: flr.offsetTop + (i + .72) / 4 * (flr.offsetHeight - $('line').offsetHeight), behavior: calm ? 'auto' : 'smooth' }) });
 const flat = none => { flr.classList.add('flat'); if (none) flr.classList.add('none'); steps.forEach(e => e.classList.add('on')); tal(BASE.total) };
 if (calm) flat();
+/* a browser without 3D is known at once, so the page is its right length before a link such as #renew scrolls to its place */
+{ const t = document.createElement('canvas').getContext('webgl2'); if (!t) flat(1); else { const x = t.getExtension('WEBGL_lose_context'); if (x) x.loseContext() } }
+let touched = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, () => { touched = true }, { passive: true, once: true }));
+const anchorTo = () => { const e = !touched && /^#[a-z]{3,}$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (e) e.scrollIntoView({ behavior: 'instant' }) };
+addEventListener('load', () => { anchorTo(); setTimeout(anchorTo, 600) });
 /* on a phone the scene sits between the heading and the words, however long the language is */
 const tall = matchMedia('(max-width:860px),(max-aspect-ratio:1.150)'); let mid = .48, room = .5, edge = .35; const seat = () => { const P = $('line').getBoundingClientRect(), a = (flr.querySelector('h2').getBoundingClientRect().bottom - P.top) / P.height, b = ($('st').getBoundingClientRect().bottom - Math.max(...steps.map(e => e.firstElementChild.offsetHeight + e.lastElementChild.firstElementChild.scrollHeight + 6)) - P.top) / P.height; mid = (a + b) / 2; room = b - a; const rg = document.createRange(); rg.selectNodeContents(flr.querySelector('h2')); const T = [...rg.getClientRects(), $('st').getBoundingClientRect()]; edge = (root.dir === 'rtl' ? P.right - Math.min(...T.map(r => r.left)) : Math.max(...T.map(r => r.right)) - P.left) / P.width; };
 let F3 = null; const paint3 = () => { if (F3) F3.paint() };
