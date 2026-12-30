@@ -61,7 +61,7 @@ void main(){ vec4 w = M*vec4(p,1.); W = w.xyz; N = mat3(M)*n; K = c; U = u; L = 
   const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow; in vec3 N, W; in vec4 K, L; in vec2 U; uniform sampler2D T; uniform sampler2DShadow D; uniform vec3 G, Sun, Eye; uniform float Flat; uniform vec2 R, FX; uniform vec4 FY; out vec4 o;
 void main(){ vec2 q = vec2(gl_FragCoord.x/R.x, 1. - gl_FragCoord.y/R.y); float fd = clamp((q.x - FX.x)/(FX.y - FX.x), 0., 1.)*clamp((q.y - FY.x)/(FY.y - FY.x), 0., 1.)*clamp((FY.w - q.y)/(FY.w - FY.z), 0., 1.); if (fd <= 0.) discard;
-  vec3 l = L.xyz/L.w*.5 + .5; float s = 0.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) s += texture(D, vec3(l.xy + vec2(i,j)*.00085, l.z - .0022)); s /= 9.; if (l.x < 0. || l.x > 1. || l.y < 0. || l.y > 1.) s = 1.;
+  vec3 l = L.xyz/L.w*.5 + .5; float s = 0.; if (Flat > .5) { for (int i = 0; i < 4; i++) s += texture(D, vec3(l.xy + (vec2(i & 1, i >> 1) - .5)*.0014, l.z - .0022)); s *= .25; } else { for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) s += texture(D, vec3(l.xy + vec2(i,j)*.00085, l.z - .0022)); s /= 9.; } if (l.x < 0. || l.x > 1. || l.y < 0. || l.y > 1.) s = 1.;
   if (Flat > .5) { float a = smoothstep(26., 12., length(W.xz - Eye.xz - vec2(0.,-16.))); o = vec4(vec3(.015,.05,.30)*.55, (1. - s)*.62*a*fd); return; }
   vec3 n = normalize(N), k = K.rgb; if (U.x >= 0.) k = pow(texture(T, U).rgb, vec3(2.2));
   float d = max(dot(n, Sun), 0.), up = n.y*.5 + .5; vec3 v = normalize(Eye - W), h = normalize(Sun + v);
@@ -84,7 +84,7 @@ void main(){ vec2 q = vec2(gl_FragCoord.x/R.x, 1. - gl_FragCoord.y/R.y); float f
     const tex = gl.createTexture(), paint = () => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet(cost)); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4) }; paint();
     const SZ = 1024, dep = gl.createTexture(), fb = gl.createFramebuffer(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, dep); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SZ, SZ); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, ...a)); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, dep, 0); gl.drawBuffers([gl.NONE]);
     const loc = (p, L) => Object.fromEntries(L.map(n => [n, gl.getUniformLocation(p, n)])), u = loc(P, ['V', 'S', 'M', 'T', 'D', 'G', 'Sun', 'Eye', 'Flat', 'R', 'FX', 'FY']), z = loc(Z, ['V', 'S', 'M']), sun = norm([-.42, .86, .5]); gl.useProgram(P); gl.uniform1i(u.T, 0); gl.uniform1i(u.D, 1); gl.uniform3fv(u.G, rgb(bg || 'blue')); gl.uniform3fv(u.Sun, sun);
-    const Q = Math.min(devicePixelRatio || 1, 1.6); let q = Q, W = 0, cx = null, slow = 0, good = 0, back = 1, n = 0, was = 0, seen = '', sunV = I; const ease = t => t * t * (3 - 2 * t);
+    const Q = Math.min(devicePixelRatio || 1, 1.6); let q = Q, W = 0, cx = null, avg = 16, good = 0, back = 1, half = false, n = 0, was = 0, seen = '', sunV = I; const ease = t => t * t * (3 - 2 * t);
     return { paint,
       // p: 0 to 1 along the line; t: seconds; mx: pointer; shift: moves the picture beside the words
       draw(p, t, mx, my, dt, right, mid, room, tall, edge) {
@@ -105,7 +105,9 @@ void main(){ vec2 q = vec2(gl_FragCoord.x/R.x, 1. - gl_FragCoord.y/R.y); float f
         const A = (mid - room / 2) * ch, B = (mid + room / 2) * ch, no = mid == null; gl.uniform2f(u.FX, no || !wide ? -2 : right ? 1 - edge : edge, no || !wide ? -1 : right ? .86 - edge : edge + .14); no || wide ? gl.uniform4f(u.FY, -2, -1, 2, 3) : gl.uniform4f(u.FY, (A - 2) / ch, (A + 50) / ch, (B - 34) / ch, (B + 16) / ch); gl.uniform1f(u.Flat, 0); for (const [g, m] of draws) { gl.uniformMatrix4fv(u.M, false, m); gl.bindVertexArray(g.o); gl.drawArrays(gl.TRIANGLES, 0, g.n) }
         gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.Flat, 1); gl.uniformMatrix4fv(u.M, false, I); gl.bindVertexArray(ground.o); gl.drawArrays(gl.TRIANGLES, 0, ground.n); gl.uniform1f(u.Flat, 0);
       },
-      pace(ms) { const d = ms - was; was = ms; if (d > 0 && d < 200 && ++n > 8) { slow = Math.max(-30, slow + (d > 25 ? 1 : -1)); good = d < 20 ? good + 1 : 0; if (slow > 12 && q > .75) { q *= .8; slow = n = good = 0 } else if (good > 150 && q < Q && back) { back--; q = Math.min(Q, q / .8); good = 0 } } } };
+      // a busy or slow machine gets fewer pixels, and after that every second frame
+      get half() { return half },
+      pace(ms) { const d = ms - was; was = ms; if (d <= 0 || d > 400) return; avg += (Math.min(d, 90) - avg) * .08; n++; good = avg < 18.5 ? good + 1 : 0; if (n > 20 && avg > 23) { if (q > Q * .66) q *= .8; else half = true; n = good = 0; avg = 17 } else if (good > 240 && back && q < Q) { back--; half = false; q = Math.min(Q, q / .8); good = 0 } } };
   }
   return { start, X };
 })();
