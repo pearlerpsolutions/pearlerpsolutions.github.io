@@ -1,29 +1,36 @@
-name: Check the Traders 2.0 phone file
+name: Check the Traders 2.0 Intel Mac file
 on: {push: {branches: [traders-2-check]}}
 permissions: {contents: read}
 jobs:
-  android:
-    strategy: {fail-fast: false, matrix: {include: [{api: 34, target: google_apis}, {api: 30, target: google_apis}, {api: 31, target: google_apis}, {api: 35, target: google_apis}]}}
-    runs-on: ubuntu-latest
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15-intel, zip: Intel, out: Intel}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          arch: x86_64
-          target: ${{ matrix.target }}
-          profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 android.py Pearl-ERP-One-Traders.apk ${{ matrix.api }}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright-core
+      - name: Make the disk image
+        run: |
+          set -e; N="Pearl ERP One Traders 2"; cat parts/${{ matrix.zip }}.* > /tmp/a.zip; mkdir /tmp/x && ditto -xk /tmp/a.zip /tmp/x; ln -s /Applications "/tmp/x/$N for Mac/Applications"
+          codesign --verify --deep --strict --verbose=2 "/tmp/x/$N for Mac/$N.app"
+          mkdir -p dmg shots; D="dmg/Pearl-ERP-One-Traders-Mac-${{ matrix.out }}.dmg"; for i in 1 2 3; do hdiutil create -volname "$N" -srcfolder "/tmp/x/$N for Mac" -fs HFS+ -format ULMO -ov "$D" && break; sleep 5; done
+          ls -l dmg; hdiutil verify "$D"; hdiutil attach "$D" -nobrowse -mountpoint /tmp/vol; ls -la /tmp/vol; ditto "/tmp/vol/$N.app" "/Applications/$N.app"; hdiutil detach /tmp/vol
+          codesign --verify --deep --strict --verbose=2 "/Applications/$N.app"; lipo -archs "/Applications/$N.app/Contents/MacOS/$N"; spctl -a -vv "/Applications/$N.app" || true
+      - run: node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'shots-android-${{ matrix.api }}', path: shots, if-no-files-found: ignore, retention-days: 3}
+        with: {name: 'shots-mac-${{ matrix.out }}', path: shots, if-no-files-found: ignore, retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'dmg-${{ matrix.out }}', path: dmg, compression-level: 0, retention-days: 3}
   collect:
-    needs: [android]
+    needs: [mac]
     if: always()
     runs-on: ubuntu-latest
     permissions: {contents: write}
@@ -32,5 +39,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: got}
       - run: |
-          git checkout -q --orphan traders-2-phones && git rm -rfq --cached . && git add -f got
-          git -c user.name="Pearl ERP Solutions" -c user.email="actions@users.noreply.github.com" commit -qm "Results of the check" && git push -qf origin traders-2-phones
+          git checkout -q --orphan traders-2-mac && git rm -rfq --cached . && git add -f got
+          git -c user.name="Pearl ERP Solutions" -c user.email="actions@users.noreply.github.com" commit -qm "Results of the check" && git push -qf origin traders-2-mac
