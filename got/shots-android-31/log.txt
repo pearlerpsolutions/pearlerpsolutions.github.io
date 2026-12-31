@@ -1,0 +1,11 @@
+Android 12
+Performing Streamed Install
+Success
+WebView 91.0.4472.114
+ok   opens and gives the phone an ID
+ok   Hindi
+ok   refuses a wrong code
+ok   the same ID after a restart
+     then in front: ResumedActivity: ActivityRecord{af47d0e u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t15}
+ok   no crash
+ALL RIGHT

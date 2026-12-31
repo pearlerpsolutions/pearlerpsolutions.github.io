@@ -1,0 +1,22 @@
+Android 14
+Performing Streamed Install
+Success
+WebView 113.0.5672.136
+ok   opens and gives the phone an ID
+ok   Hindi
+ok   refuses a wrong code
+ok   the same ID after a restart
+     then in front: ResumedActivity=ActivityRecord{25afa98 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t10}
+   TextView 'Welcome to Chrome'
+   Button 'Add account to device'
+   Button 'Use without an account'
+   TextView 'By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage'
+12-31 04:04:28.913  6325  6325 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 04:04:28.919  6325  6325 I AndroidRuntime: Using default boot image
+12-31 04:04:28.919  6325  6325 I AndroidRuntime: Leaving lock profiling enabled
+12-31 04:04:29.040  6325  6325 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 04:04:29.086  6325  6325 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 04:04:30.129  6325  6325 D AndroidRuntime: Shutting down VM
+
+BAD crash 12-31 04:03:54.939  1047  1070 E JavaBinder: *** Uncaught remote exception! Exceptions are not yet supported across processes. Client PID 4235 UID 10118.
+

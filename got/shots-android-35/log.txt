@@ -1,0 +1,11 @@
+Android 15
+Performing Streamed Install
+Success
+WebView 124.0.6367.219
+ok   opens and gives the phone an ID
+   TextView "Pixel Launcher isn't responding"
+   Button 'Close app'
+   Button 'Wait'
+12-31 04:03:37.217  4361  4361 D AndroidRuntime: Shutting down VM
+
+BAD no Hindi
