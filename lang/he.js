@@ -156,6 +156,7 @@ TEXT.he = {
 "e_n": "ייתכן ש-Windows יגיד שאינו מכיר את היצרן: לחצו More info ואז Run anyway.",
 "e_nm": "ב-Mac פתחו System Settings, ואז Privacy & Security, ולחצו Open Anyway.",
 "e_msg": "שלום, התקנתי את Pearl ERP One Enterprise Edition. ה-PC ID שלי: ",
+"tr_mb": "ל-Mac, גרסת בטא:",
 "tr_v": "גרסה 2.0",
 "tr_d": "לחנויות ולסוחרים. חשבוניות, מלאי, GST, חובות ועובדים בתוכנה אחת, במחשב Windows, ב-Mac או בטלפון Android.",
 "tr_4": "כמה מגיע לכם וכמה אתם חייבים, לפי תאריך",

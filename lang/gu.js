@@ -156,6 +156,7 @@ TEXT.gu = {
 "e_n": "Windows કહી શકે કે તે બનાવનારને ઓળખતું નથી: More info દબાવો, પછી Run anyway.",
 "e_nm": "Mac પર System Settings માં Privacy & Security ખોલો અને Open Anyway દબાવો.",
 "e_msg": "નમસ્તે, મેં Pearl ERP One Enterprise Edition ઇન્સ્ટોલ કર્યું છે. મારું PC ID: ",
+"tr_mb": "Mac માટે, બીટા વર્ઝન:",
 "tr_v": "વર્ઝન 2.0",
 "tr_d": "દુકાનદારો અને વેપારીઓ માટે. બિલ, સ્ટોક, GST, ઉધારી અને સ્ટાફ, બધું એક જ પ્રોગ્રામમાં, તમારા Windows કમ્પ્યુટર, Mac કે Android ફોન પર.",
 "tr_4": "કોની પાસેથી કેટલું લેવાનું અને કોને કેટલું આપવાનું, તારીખ પ્રમાણે",

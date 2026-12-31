@@ -156,6 +156,7 @@ TEXT.hi = {
 "e_n": "Windows कह सकता है कि वह बनाने वाले को नहीं जानता: More info दबाइए, फिर Run anyway।",
 "e_nm": "Mac पर System Settings में Privacy & Security खोलिए और Open Anyway दबाइए।",
 "e_msg": "नमस्ते, मैंने Pearl ERP One Enterprise Edition इंस्टॉल किया है। मेरी PC ID है: ",
+"tr_mb": "Mac के लिए, बीटा वर्शन:",
 "tr_v": "वर्शन 2.0",
 "tr_d": "दुकानदारों और व्यापारियों के लिए। बिल, स्टॉक, GST, उधारी और स्टाफ़, सब एक प्रोग्राम में, आपके Windows कंप्यूटर, Mac या Android फ़ोन पर।",
 "tr_4": "किससे कितना लेना है और किसे कितना देना है, तारीख़ के हिसाब से",

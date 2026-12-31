@@ -15,7 +15,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://pearlerpsolutions.github.io/#org", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "logo": "https://pearlerpsolutions.github.io/img/icon-512.png", "email": "pearlnonwovens@gmail.com", "telephone": "+917252020252"}, {"@type": "WebSite", "name": "Pearl ERP Solutions", "url": "https://pearlerpsolutions.github.io/", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}, "inLanguage": ["en", "mr", "gu", "bn", "kn", "ta", "hi", "ne", "si", "ur", "ar", "he"]}, {"@type": "SoftwareApplication", "name": "Pearl ERP One", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows, macOS, Android, Web browser", "url": "https://pearlerpsolutions.github.io/", "description": "Custom ERP solution for factories. Pearl ERP One works out the ground cost of every kilo you make: material, scrap, wages, electricity and rent. Then you can set a selling price that covers it.", "image": "https://pearlerpsolutions.github.io/img/share.jpg?v=2", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}, {"@type": "SoftwareApplication", "name": "Pearl ERP One Enterprise Edition", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.1", "url": "https://pearlerpsolutions.github.io/#products", "downloadUrl": "https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Enterprise-Setup.exe", "image": "https://pearlerpsolutions.github.io/img/enterprise.webp", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}, {"@type": "SoftwareApplication", "name": "Pearl ERP One Traders Edition", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11, macOS 13 or later, Android 7 or later", "softwareVersion": "2.0.0", "url": "https://pearlerpsolutions.github.io/#traders", "downloadUrl": "https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Traders-Setup.exe", "description": "For shops and traders. Bills, stock, GST, dues and staff in one program, on your Windows PC, Mac or Android phone. The first year is free.", "image": "https://pearlerpsolutions.github.io/img/traders-pc.webp", "publisher": {"@id": "https://pearlerpsolutions.github.io/#org"}}]}</script>
 <link rel="icon" href="logo-plate.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek.woff2?v=8" as="font" type="font/woff2" crossorigin>
-<script src="lang/region.js?v=11"></script>
+<script src="lang/region.js?v=12"></script>
 <style>
 /* Colours come from the logo: navy plate, silver-white letters, teal ERP, blue One tag. The page keeps one look in light and dark. */
 /* Indian-script and Arabic fonts hold only the letters and joined forms used in lang/*.js. New words in those files need the fonts cut again. */
@@ -332,7 +332,7 @@ svg{direction:ltr}
   <article class="tp" id="traders">
     <div class="tp-t"><h3 lang="en">Traders Edition</h3><span class="tp-v" data-t="tr_v">Version 2.0</span> <a class="tp-v fr" href="#renew" data-t="vfree">First year free</a><p data-t="tr_d">For shops and traders. Bills, stock, GST, dues and staff in one program, on your Windows PC, Mac or Android phone.</p>
       <div class="tp-g"><a class="cta wd" href="download/Pearl-ERP-One-Traders-Setup.exe" download><span><span data-t="o2b">Download for Windows</span><small lang="en" dir="ltr">Windows 10, 11 (93 MB)</small></span></a><a class="cta and" href="download/Pearl-ERP-One-Traders.apk" download><span><span data-t="tr_b">Download for Android</span><small lang="en" dir="ltr">Android 7+ (0.7 MB)</small></span></a></div>
-      <p class="mac" data-mac hidden><span data-t="e_m">For Mac:</span><a href="download/Pearl-ERP-One-Traders-Mac-Apple.dmg" download hidden data-t="e_ma">Apple chip</a><a href="download/Pearl-ERP-One-Traders-Mac-Intel.dmg" download hidden data-t="e_mi">Intel chip</a></p>
+      <p class="mac" data-mac hidden><span data-t="tr_mb">For Mac, beta version:</span><a href="download/Pearl-ERP-One-Traders-Mac-Apple-Beta.dmg" download hidden data-t="e_ma">Apple chip</a><a href="download/Pearl-ERP-One-Traders-Mac-Intel-Beta.dmg" download hidden data-t="e_mi">Intel chip</a></p>
       <ol><li><span data-t="e_s1">Download and install it.</span></li><li><span data-t="e_s2">Open it. It shows your PC ID. Enter that in the code form on this page.</span></li><li><span data-t="e_s3">Enter the code we send. It works for one year, then you renew it.</span></li></ol>
       <p class="ask1"><a href="#code" data-ed="traders" data-t="e_a">Get your code</a></p></div>
     <div class="tp-p" data-tilt="w"><div class="tp-w"><div class="tp-b" lang="en"><span>Pearl ERP One Traders</span><i></i><svg width="58" height="12" viewBox="0 0 58 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6h10M25 1h9.500v9.500H25zM48 1l9.500 9.500M57.500 1L48 10.500"/></svg></div><img src="img/traders-pc.webp" width="1360" height="1290" loading="lazy" alt="Dashboard of a sample company in Pearl ERP One Traders Edition: sales, bills receivable and payable by due date, cash and bank, staff"></div><div class="tp-m"><img src="img/traders-phone.webp" width="520" height="1067" loading="lazy" alt="The same dashboard on an Android phone"></div></div>
@@ -455,7 +455,7 @@ dialog{border:0;padding:0;width:min(1080px,calc(100vw - 32px));max-height:min(86
 </style>
 <dialog id="dlg" aria-labelledby="dlgH"><div class="dl"><header><h2 id="dlgH" data-t="lt">Choose your language</h2><button type="button" class="x" id="dlgX" data-ta="lc" aria-label="Close"><svg width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></header><div class="rg" id="rgs"></div></div></dialog>
 
-<script src="lang/en.js?v=11"></script>
+<script src="lang/en.js?v=12"></script>
 <script src="pearl.js?v=1"></script>
 <script>
 {
@@ -697,7 +697,7 @@ function apply() {
 function use(code, chosen) {
   const go = () => { lang = code; apply(); if (chosen) { save('pearl_lang', code); save('pearl_rib', '1'); $('rib').hidden = true; history.replaceState(null, '', '#' + code) } };
   if (TEXT[code]) { go(); return }
-  const s = document.createElement('script'); s.src = `lang/${code}.js?v=11`; s.onload = go; s.onerror = () => { root.classList.remove('wait'); if (!chosen) { lang = 'en'; apply() } }; document.head.append(s);
+  const s = document.createElement('script'); s.src = `lang/${code}.js?v=12`; s.onload = go; s.onerror = () => { root.classList.remove('wait'); if (!chosen) { lang = 'en'; apply() } }; document.head.append(s);
 }
 const regions = () => { const intl = !L10N.known(L10N.region), all = Object.keys(L10N.names), tile = (l, big, small, on) => `<button type="button" data-l="${l}"${big === 'International' ? ' data-int="1"' : ''}${on ? ' aria-current="true"' : ''}><b lang="${l}">${big}</b><span lang="en" dir="ltr">${small}</span></button>`;
   const one = l => tile(l, L10N.names[l], L10N.note[l] || L10N.eng[l], l === lang && !(l === 'en' && intl));

@@ -2,4 +2,5 @@ a95d1ef560ec9a480ab938d1fceb83e75c1233ebcbbaa794ddb9837ffdfeb895  Pearl-ERP-One-
 52aeefd314bed5c13d7d9d26b4cb02d77b6605fd9a1310c07e460560aafb447e  Pearl-ERP-One-Enterprise-Mac-Intel.dmg
 c05628f2e7230ba5137fd173d43f292da254d11fb52320b526729a344044a08c  Pearl-ERP-One-Traders-Setup.exe
 188db569f7bbc39656aec7b0359c6b7f4dadb646c66e7a01f6255fec9fd4f708  Pearl-ERP-One-Traders.apk
-77014f348cbd0dc9f07eb869be43e439c472bc58855d68e454cb8b78e9bd085b  Pearl-ERP-One-Traders-Mac-Intel.dmg
+77014f348cbd0dc9f07eb869be43e439c472bc58855d68e454cb8b78e9bd085b  Pearl-ERP-One-Traders-Mac-Intel-Beta.dmg
+583fb9016975e18bffb89f073d2a5b107ff11110be714807f583aac059df95c5  Pearl-ERP-One-Traders-Mac-Apple-Beta.dmg

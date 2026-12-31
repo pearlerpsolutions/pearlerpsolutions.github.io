@@ -156,6 +156,7 @@ TEXT.en = {
 "e_n": "Windows may say it does not know the maker: press More info, then Run anyway.",
 "e_nm": "On a Mac, open System Settings, then Privacy & Security, and press Open Anyway.",
 "e_msg": "Hello, I have installed Pearl ERP One Enterprise Edition. My PC ID is: ",
+"tr_mb": "For Mac, beta version:",
 "tr_v": "Version 2.0",
 "tr_d": "For shops and traders. Bills, stock, GST, dues and staff in one program, on your Windows PC, Mac or Android phone.",
 "tr_4": "Money to collect and money to pay, by due date",

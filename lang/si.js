@@ -156,6 +156,7 @@ TEXT.si = {
 "e_n": "නිෂ්පාදකයා නොදන්නා බව Windows පැවසිය හැක: More info ඔබා, ඉන්පසු Run anyway ඔබන්න.",
 "e_nm": "Mac හි System Settings විවෘත කර, Privacy & Security වෙත ගොස් Open Anyway ඔබන්න.",
 "e_msg": "ආයුබෝවන්, මම Pearl ERP One Enterprise Edition ස්ථාපනය කළා. මගේ PC ID: ",
+"tr_mb": "Mac සඳහා, බීටා අනුවාදය:",
 "tr_v": "අනුවාදය 2.0",
 "tr_d": "කඩ සහ වෙළෙන්දන් සඳහා. බිල්, තොග, GST, ණය සහ සේවකයන් සියල්ල එකම වැඩසටහනක, ඔබේ Windows පරිගණකයේ, Mac හි හෝ Android දුරකථනයේ.",
 "tr_4": "කාගෙන් කොපමණ ලැබිය යුතුද, කාට කොපමණ ගෙවිය යුතුද, දිනය අනුව",

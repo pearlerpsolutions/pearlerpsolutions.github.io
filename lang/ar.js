@@ -156,6 +156,7 @@ TEXT.ar = {
 "e_n": "قد يقول Windows إنه لا يعرف الجهة المُصدرة: اضغط More info ثم Run anyway.",
 "e_nm": "وعلى Mac افتح System Settings ثم Privacy & Security واضغط Open Anyway.",
 "e_msg": "مرحبًا، ثبّتُّ برنامج Pearl ERP One Enterprise Edition. رقم PC ID لدي: ",
+"tr_mb": "لأجهزة Mac، إصدار تجريبي (Beta):",
 "tr_v": "الإصدار 2.0",
 "tr_d": "للمتاجر والتجّار. الفواتير والمخزون وGST والديون والموظفون في برنامج واحد، على حاسوب Windows أو Mac أو هاتف Android.",
 "tr_4": "ما لك عند الآخرين وما عليك لهم، حسب تاريخ الاستحقاق",
