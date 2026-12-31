@@ -1,37 +1,22 @@
-name: Check the Traders 2.0 Mac files
+name: Live download check of Traders 2.0
 on: {push: {branches: [traders-2-check]}}
 permissions: {contents: read}
 jobs:
-  intel:
-    runs-on: macos-15-intel
-    timeout-minutes: 30
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://pearlerpsolutions.github.io/download; curl -fsS -O $U/SHA256.txt; cat SHA256.txt; for f in $(awk '{print $2}' SHA256.txt); do curl -fsS -O "$U/$f"; curl -sI "$U/$f" | grep -iE "^HTTP|content-type|content-length"; done; sha256sum -c SHA256.txt
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: {run: {shell: bash}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright-core
-      - name: Make both disk images
-        run: |
-          set -e; N="Pearl ERP One Traders 2"; mkdir -p dmg shots
-          for P in Apple-Chip:Apple Intel:Intel; do Z=${P%%:*}; O=${P##*:}; X=/tmp/x-$O; cat parts/$Z.* > /tmp/a.zip; rm -rf $X; mkdir $X && ditto -xk /tmp/a.zip $X; ln -s /Applications "$X/$N for Mac/Applications"
-            codesign --verify --deep --strict "$X/$N for Mac/$N.app"; D="dmg/Pearl-ERP-One-Traders-Mac-$O.dmg"; for i in 1 2 3; do hdiutil create -quiet -volname "$N" -srcfolder "$X/$N for Mac" -fs HFS+ -format ULMO -ov "$D" && break; sleep 5; done
-            hdiutil verify -quiet "$D"; hdiutil attach "$D" -quiet -nobrowse -mountpoint /tmp/vol-$O; ls -la /tmp/vol-$O; codesign --verify --deep --strict "/tmp/vol-$O/$N.app"; diff -r "/tmp/vol-$O/$N.app" "$X/$N for Mac/$N.app" && echo "same $O"; lipo -archs "/tmp/vol-$O/$N.app/Contents/MacOS/$N"; [ $O = Intel ] && ditto "/tmp/vol-$O/$N.app" "/Applications/$N.app"; hdiutil detach -quiet /tmp/vol-$O; done; ls -l dmg; shasum -a 256 dmg/*
-      - run: AGAIN=8 node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'mac-Intel', path: "shots\ndmg", compression-level: 0, retention-days: 3}
-  collect:
-    needs: [intel]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions: {contents: write}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {path: got}
-      - run: |
-          git checkout -q --orphan traders-2-mac && git rm -rfq --cached . && git add -f got
-          git -c user.name="Pearl ERP Solutions" -c user.email="actions@users.noreply.github.com" commit -qm "Results of the check" && git push -qf origin traders-2-mac
+      - run: curl -fsS -o live.exe https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Traders-Setup.exe && ./live.exe //S && sleep 3 && node check.mjs "$LOCALAPPDATA/Programs/Pearl ERP One Traders 2/Pearl ERP One Traders 2.exe"
   apple:
     strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, macos-26]}}
     runs-on: ${{ matrix.os }}
