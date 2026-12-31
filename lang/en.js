@@ -228,6 +228,7 @@ TEXT.en = {
 "g_bph": "Enter your WhatsApp number.",
 "g_bem": "Check the email address.",
 "g_brf": "Enter the 12-digit UTR from your payment app. It has numbers only.",
+"g_usd": "This UTR was already used for another request. Check the number, or ask us on WhatsApp.",
 "g_nu": "We will tell you on WhatsApp how to pay.",
 "g_many": "Too many tries. Wait an hour, or write to us on WhatsApp."
 };
