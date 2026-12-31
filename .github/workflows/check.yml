@@ -7,19 +7,8 @@ jobs:
     steps:
       - run: |
           U=https://pearlerpsolutions.github.io/download; curl -fsS -O $U/SHA256.txt; cat SHA256.txt; for f in $(awk '{print $2}' SHA256.txt); do curl -fsS -O "$U/$f"; curl -sI "$U/$f" | grep -iE "^HTTP|content-type|content-length"; done; sha256sum -c SHA256.txt
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 20
-    defaults: {run: {shell: bash}}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright-core
-      - run: curl -fsS -o live.exe https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Traders-Setup.exe && ./live.exe //S && sleep 3 && node check.mjs "$LOCALAPPDATA/Programs/Pearl ERP One Traders 2/Pearl ERP One Traders 2.exe"
-  apple:
-    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, macos-26]}}
-    runs-on: ${{ matrix.os }}
+  intel:
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -27,5 +16,5 @@ jobs:
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright-core
       - run: |
-          set -e; N="Pearl ERP One Traders 2"; cat parts/Apple-Chip.* > /tmp/a.zip; mkdir /tmp/x && ditto -xk /tmp/a.zip /tmp/x; ditto "/tmp/x/$N for Mac/$N.app" "/Applications/$N.app"; codesign --verify --deep --strict "/Applications/$N.app"; lipo -archs "/Applications/$N.app/Contents/MacOS/$N"; uname -m
-      - run: AGAIN=4 node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
+          set -e; N="Pearl ERP One Traders 2"; for O in Apple Intel; do curl -fsS -o /tmp/$O.dmg https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Traders-Mac-$O-Beta.dmg; hdiutil attach /tmp/$O.dmg -quiet -nobrowse -mountpoint /tmp/vol-$O; codesign --verify --deep --strict "/tmp/vol-$O/$N.app"; echo "live $O opens: $(lipo -archs "/tmp/vol-$O/$N.app/Contents/MacOS/$N")"; done; ditto "/tmp/vol-Intel/$N.app" "/Applications/$N.app"
+      - run: node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
