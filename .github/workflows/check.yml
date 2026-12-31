@@ -1,36 +1,27 @@
-name: Check the Traders 2.0 Intel Mac file
+name: Check the Traders 2.0 Mac files
 on: {push: {branches: [traders-2-check]}}
 permissions: {contents: read}
 jobs:
-  mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {os: macos-15-intel, zip: Intel, out: Intel}
-    runs-on: ${{ matrix.os }}
+  intel:
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright-core
-      - name: Make the disk image
+      - name: Make both disk images
         run: |
-          set -e; N="Pearl ERP One Traders 2"; cat parts/${{ matrix.zip }}.* > /tmp/a.zip; mkdir /tmp/x && ditto -xk /tmp/a.zip /tmp/x; ln -s /Applications "/tmp/x/$N for Mac/Applications"
-          codesign --verify --deep --strict --verbose=2 "/tmp/x/$N for Mac/$N.app"
-          mkdir -p dmg shots; D="dmg/Pearl-ERP-One-Traders-Mac-${{ matrix.out }}.dmg"; for i in 1 2 3; do hdiutil create -volname "$N" -srcfolder "/tmp/x/$N for Mac" -fs HFS+ -format ULMO -ov "$D" && break; sleep 5; done
-          ls -l dmg; hdiutil verify "$D"; hdiutil attach "$D" -nobrowse -mountpoint /tmp/vol; ls -la /tmp/vol; ditto "/tmp/vol/$N.app" "/Applications/$N.app"; hdiutil detach /tmp/vol
-          codesign --verify --deep --strict --verbose=2 "/Applications/$N.app"; lipo -archs "/Applications/$N.app/Contents/MacOS/$N"; spctl -a -vv "/Applications/$N.app" || true
-      - run: node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
+          set -e; N="Pearl ERP One Traders 2"; mkdir -p dmg shots
+          for P in Apple-Chip:Apple Intel:Intel; do Z=${P%%:*}; O=${P##*:}; X=/tmp/x-$O; cat parts/$Z.* > /tmp/a.zip; rm -rf $X; mkdir $X && ditto -xk /tmp/a.zip $X; ln -s /Applications "$X/$N for Mac/Applications"
+            codesign --verify --deep --strict "$X/$N for Mac/$N.app"; D="dmg/Pearl-ERP-One-Traders-Mac-$O.dmg"; for i in 1 2 3; do hdiutil create -quiet -volname "$N" -srcfolder "$X/$N for Mac" -fs HFS+ -format ULMO -ov "$D" && break; sleep 5; done
+            hdiutil verify -quiet "$D"; hdiutil attach "$D" -quiet -nobrowse -mountpoint /tmp/vol-$O; ls -la /tmp/vol-$O; codesign --verify --deep --strict "/tmp/vol-$O/$N.app"; diff -r "/tmp/vol-$O/$N.app" "$X/$N for Mac/$N.app" && echo "same $O"; lipo -archs "/tmp/vol-$O/$N.app/Contents/MacOS/$N"; [ $O = Intel ] && ditto "/tmp/vol-$O/$N.app" "/Applications/$N.app"; hdiutil detach -quiet /tmp/vol-$O; done; ls -l dmg; shasum -a 256 dmg/*
+      - run: AGAIN=8 node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'shots-mac-${{ matrix.out }}', path: shots, if-no-files-found: ignore, retention-days: 3}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'dmg-${{ matrix.out }}', path: dmg, compression-level: 0, retention-days: 3}
+        with: {name: 'mac-Intel', path: "shots\ndmg", compression-level: 0, retention-days: 3}
   collect:
-    needs: [mac]
+    needs: [intel]
     if: always()
     runs-on: ubuntu-latest
     permissions: {contents: write}
@@ -41,3 +32,15 @@ jobs:
       - run: |
           git checkout -q --orphan traders-2-mac && git rm -rfq --cached . && git add -f got
           git -c user.name="Pearl ERP Solutions" -c user.email="actions@users.noreply.github.com" commit -qm "Results of the check" && git push -qf origin traders-2-mac
+  apple:
+    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, macos-26]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save --no-audit --no-fund playwright-core
+      - run: |
+          set -e; N="Pearl ERP One Traders 2"; cat parts/Apple-Chip.* > /tmp/a.zip; mkdir /tmp/x && ditto -xk /tmp/a.zip /tmp/x; ditto "/tmp/x/$N for Mac/$N.app" "/Applications/$N.app"; codesign --verify --deep --strict "/Applications/$N.app"; lipo -archs "/Applications/$N.app/Contents/MacOS/$N"; uname -m
+      - run: AGAIN=4 node check.mjs "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"
