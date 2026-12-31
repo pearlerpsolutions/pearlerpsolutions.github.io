@@ -28,11 +28,14 @@ def tap(want): r = wait(want)[0]; sh('input tap %d %d' % (r[2], r[3])); time.sle
 def ident(): return re.search(r'[0-9A-Z]{5}-[0-9A-Z]{5}', ' '.join(e[0] or '' for e in wait(r'[0-9A-Z]{5}-[0-9A-Z]{5}')))[0]
 log('Android ' + sh('getprop ro.build.version.release').strip()); r = adb('install', '-r', APK); log((r.stdout + r.stderr).strip())
 if 'Success' not in r.stdout: fail('not installed')
-sh('logcat -c'); sh('monkey -p %s -c android.intent.category.LAUNCHER 1' % PKG); wait('Get my code on WhatsApp'); time.sleep(2); shot('first-start'); i = ident(); log('ok   opens and gives the phone an ID')
+log('WebView ' + (re.search(r'versionName=(\S+)', sh('dumpsys package com.google.android.webview')) or ['', '?'])[1])
+sh('logcat -c'); sh('monkey -p %s -c android.intent.category.LAUNCHER 1' % PKG)
+if NAME == '30': wait('One update is needed'); shot('old-webview'); log('ok   an old WebView gets the page that says what to update'); log('ALL RIGHT'); sys.exit(0)
+wait('Get my code on WhatsApp'); time.sleep(2); shot('first-start'); i = ident(); log('ok   opens and gives the phone an ID')
 tap('^हिन्दी$|^हिंदी$|Hindi'); time.sleep(1); shot('hindi'); s = ' '.join(e[0] or '' for e in screen()); log('ok   Hindi') if re.search('[\u0900-\u097f]{4}', s) else fail('no Hindi'); tap('^English$')
 box = [e for e in screen() if e[1] == 'EditText']
 if box:
-    sh('input tap %d %d' % (box[0][2], box[0][3])); time.sleep(1); sh('input text ' + 'ABCDEFGH' * 16); time.sleep(1); sh('input keyevent 111'); time.sleep(1); tap('^Open Pearl ERP One$'); time.sleep(1); shot('wrong-code'); wait('not genuine|not a code|not right|changed'); log('ok   refuses a wrong code')
+    sh('input tap %d %d' % (box[0][2], box[0][3])); time.sleep(1); [(sh('input text ABCDEFGHABCDEFGH'), time.sleep(1.2)) for _ in range(8)]; sh('input keyevent 111'); time.sleep(1); tap('^Open Pearl ERP One$'); time.sleep(1); shot('wrong-code'); wait('not genuine|complete code'); log('ok   refuses a wrong code')
 sh('am force-stop ' + PKG); sh('monkey -p %s -c android.intent.category.LAUNCHER 1' % PKG); wait('Get my code on WhatsApp'); log('ok   the same ID after a restart') if ident() == i else fail('the ID changed')
 tap('Get my code on WhatsApp'); time.sleep(5); shot('whatsapp'); log('     then in front: ' + (re.search(r'mCurrentFocus=.*|ResumedActivity.*', sh('dumpsys activity activities | grep -E "ResumedActivity" ; dumpsys window | grep mCurrentFocus')) or [''])[0][:160])
 c = sh('logcat -d | grep -E "FATAL EXCEPTION|Uncaught"'); log('ok   no crash') if not c.strip() else fail('crash ' + c[:500]); log('ALL RIGHT')

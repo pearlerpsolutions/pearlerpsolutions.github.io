@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-latest, zip: Apple-Chip, out: Apple}
+          - {os: macos-15, zip: Apple-Chip, out: Apple}
           - {os: macos-15-intel, zip: Intel, out: Intel}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -46,7 +46,7 @@ jobs:
         if: always()
         with: {name: 'dmg-${{ matrix.out }}', path: dmg, compression-level: 0, retention-days: 3}
   android:
-    strategy: {fail-fast: false, matrix: {include: [{api: 34, target: google_apis}, {api: 30, target: google_apis}]}}
+    strategy: {fail-fast: false, matrix: {include: [{api: 34, target: google_apis}, {api: 30, target: google_apis}, {api: 31, target: google_apis}, {api: 35, target: google_apis}]}}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
