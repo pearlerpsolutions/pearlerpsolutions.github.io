@@ -1,87 +1,25 @@
-name: Check the Retail Edition files
+name: Live download check of Retail Edition
 on: {push: {branches: [traders-2-check]}}
 permissions: {contents: read}
 jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://pearlerpsolutions.github.io/download; curl -fsS -O $U/SHA256.txt; for f in $(awk '{print $2}' SHA256.txt); do curl -fsS -O "$U/$f"; done; sha256sum -c SHA256.txt
+          curl -fsS "https://pearlerpsolutions.github.io/?x=$RANDOM" -o i.html; echo "Retail $(grep -o 'Retail Edition' i.html | wc -l), Traders $(grep -o 'Traders Edition' i.html | wc -l)"; grep -o 'Traders Edition[^<]\{0,20\}' i.html | sort | uniq -c
   windows:
-    strategy: {fail-fast: false, matrix: {os: [windows-latest, windows-2022]}}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    runs-on: windows-latest
+    timeout-minutes: 20
     defaults: {run: {shell: bash}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright-core
-      - name: The old name first, then the new one over it
-        run: |
-          set -e; curl -fsS -o old.exe https://raw.githubusercontent.com/pearlerpsolutions/pearlerpsolutions.github.io/5b56e7e/download/Pearl-ERP-One-Traders-Setup.exe; ./old.exe //S; sleep 3; node upgrade.mjs write "$LOCALAPPDATA/Programs/Pearl ERP One Traders 2/Pearl ERP One Traders 2.exe"
-          ./Pearl-ERP-One-Retail-Setup.exe //S; sleep 3; node upgrade.mjs read "$LOCALAPPDATA/Programs/Pearl ERP One Retail/Pearl ERP One Retail.exe"
-          reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall" | grep -i pearl
-      - run: node check.mjs "$LOCALAPPDATA/Programs/Pearl ERP One Retail/Pearl ERP One Retail.exe"
-      - name: Uninstall keeps the records
-        run: |
-          "$LOCALAPPDATA/Programs/Pearl ERP One Retail/Uninstall.exe" //S; sleep 8; test ! -e "$LOCALAPPDATA/Programs/Pearl ERP One Retail/Pearl ERP One Retail.exe" && echo "ok   uninstalled"; ls "$APPDATA/Pearl ERP One Traders 2" | head -3 && echo "ok   the records stay"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'shots-${{ matrix.os }}', path: shots, retention-days: 3}
+      - run: curl -fsS -o live.exe https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Retail-Setup.exe && ./live.exe //S && sleep 3 && node check.mjs "$LOCALAPPDATA/Programs/Pearl ERP One Retail/Pearl ERP One Retail.exe"
   intel:
     runs-on: macos-15-intel
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 22}
-      - run: npm install --no-save --no-audit --no-fund playwright-core
-      - name: Make both disk images
-        run: |
-          set -e; N="Pearl ERP One Retail"; mkdir -p dmg shots
-          for P in Apple-Chip:Apple Intel:Intel; do Z=${P%%:*}; O=${P##*:}; X=/tmp/x-$O; cat parts/$Z.* > /tmp/a.zip; rm -rf $X; mkdir $X && ditto -xk /tmp/a.zip $X; ln -s /Applications "$X/$N for Mac/Applications"
-            codesign --verify --deep --strict "$X/$N for Mac/$N.app"; D="dmg/Pearl-ERP-One-Retail-Mac-$O-Beta.dmg"; for i in 1 2 3; do hdiutil create -quiet -volname "$N" -srcfolder "$X/$N for Mac" -fs HFS+ -format ULMO -ov "$D" && break; sleep 5; done
-            hdiutil verify -quiet "$D"; hdiutil attach "$D" -quiet -nobrowse -mountpoint /tmp/vol-$O; ls -la /tmp/vol-$O; codesign --verify --deep --strict "/tmp/vol-$O/$N.app"; diff -r "/tmp/vol-$O/$N.app" "$X/$N for Mac/$N.app" && echo "same $O"; lipo -archs "/tmp/vol-$O/$N.app/Contents/MacOS/$N"; [ $O = Intel ] && ditto "/tmp/vol-$O/$N.app" "/Applications/$N.app"; hdiutil detach -quiet /tmp/vol-$O; done; ls -l dmg; shasum -a 256 dmg/*
-      - name: The old name first, then the new one
-        run: |
-          set -e; curl -fsS -o /tmp/old.dmg https://raw.githubusercontent.com/pearlerpsolutions/pearlerpsolutions.github.io/5b56e7e/download/Pearl-ERP-One-Traders-Mac-Intel-Beta.dmg; hdiutil attach /tmp/old.dmg -quiet -nobrowse -mountpoint /tmp/vol-old; ditto "/tmp/vol-old/Pearl ERP One Traders 2.app" "/Applications/Pearl ERP One Traders 2.app"; hdiutil detach -quiet /tmp/vol-old
-          node upgrade.mjs write "/Applications/Pearl ERP One Traders 2.app/Contents/MacOS/Pearl ERP One Traders 2"; rm -rf "/Applications/Pearl ERP One Traders 2.app"; node upgrade.mjs read "/Applications/Pearl ERP One Retail.app/Contents/MacOS/Pearl ERP One Retail"
-      - run: AGAIN=3 node check.mjs "/Applications/Pearl ERP One Retail.app/Contents/MacOS/Pearl ERP One Retail"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'mac-Intel', path: "shots\ndmg", compression-level: 0, retention-days: 3}
-  android:
-    strategy: {fail-fast: false, matrix: {include: [{api: 34, target: google_apis}, {api: 30, target: google_apis}, {api: 31, target: google_apis}, {api: 35, target: google_apis}]}}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - run: curl -fsS -o old.apk https://raw.githubusercontent.com/pearlerpsolutions/pearlerpsolutions.github.io/5b56e7e/download/Pearl-ERP-One-Traders.apk && ls -l old.apk
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          arch: x86_64
-          target: ${{ matrix.target }}
-          profile: pixel_6
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: python3 android.py Pearl-ERP-One-Retail.apk ${{ matrix.api }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: 'shots-android-${{ matrix.api }}', path: shots, if-no-files-found: ignore, retention-days: 3}
-  collect:
-    needs: [windows, intel, android]
-    if: always()
-    runs-on: ubuntu-latest
-    permissions: {contents: write}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {path: got}
-      - run: |
-          git checkout -q --orphan result && git rm -rfq --cached . && git add -f got
-          git -c user.name="Pearl ERP Solutions" -c user.email="actions@users.noreply.github.com" commit -qm "Results of the check" && git push -qf origin HEAD:refs/heads/traders-2-result
-  apple:
-    strategy: {fail-fast: false, matrix: {os: [macos-15, macos-26]}}
-    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -89,5 +27,5 @@ jobs:
         with: {node-version: 22}
       - run: npm install --no-save --no-audit --no-fund playwright-core
       - run: |
-          set -e; N="Pearl ERP One Retail"; cat parts/Apple-Chip.* > /tmp/a.zip; mkdir /tmp/x && ditto -xk /tmp/a.zip /tmp/x; ditto "/tmp/x/$N for Mac/$N.app" "/Applications/$N.app"; codesign --verify --deep --strict "/Applications/$N.app"; lipo -archs "/Applications/$N.app/Contents/MacOS/$N"; uname -m
-      - run: AGAIN=3 node check.mjs "/Applications/Pearl ERP One Retail.app/Contents/MacOS/Pearl ERP One Retail"
+          set -e; N="Pearl ERP One Retail"; for O in Apple Intel; do curl -fsS -o /tmp/$O.dmg https://pearlerpsolutions.github.io/download/Pearl-ERP-One-Retail-Mac-$O-Beta.dmg; hdiutil attach /tmp/$O.dmg -quiet -nobrowse -mountpoint /tmp/vol-$O; codesign --verify --deep --strict "/tmp/vol-$O/$N.app"; echo "live $O opens: $(lipo -archs "/tmp/vol-$O/$N.app/Contents/MacOS/$N")"; done; ditto "/tmp/vol-Intel/$N.app" "/Applications/$N.app"
+      - run: node check.mjs "/Applications/Pearl ERP One Retail.app/Contents/MacOS/Pearl ERP One Retail"
