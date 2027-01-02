@@ -36,12 +36,17 @@ def tap(want):
     else: r = [e for t, e in SEEN.items() if re.search(want, t)] or wait(want)
     r = r[0]; sh('input tap %d %d' % (r[2], r[3])); time.sleep(1.5)
 def ident(): return re.search(r'[0-9A-Z]{5}-[0-9A-Z]{5}', ' '.join(e[0] or '' for e in wait(r'[0-9A-Z]{5}-[0-9A-Z]{5}')))[0]
-log('Android ' + sh('getprop ro.build.version.release').strip()); r = adb('install', '-r', APK); log((r.stdout + r.stderr).strip())
+log('Android ' + sh('getprop ro.build.version.release').strip()); was = ''
+if os.path.exists('old.apk') and NAME != '30':
+    adb('install', '-r', 'old.apk'); start(); wait('Get my code on WhatsApp'); time.sleep(2); was = ident(); shot('old-name'); log('ok   the old Traders file opens first'); sh('am force-stop ' + PKG); time.sleep(2)
+r = adb('install', '-r', APK); log((r.stdout + r.stderr).strip())
 if 'Success' not in r.stdout: fail('not installed')
 log('WebView ' + (re.search(r'versionName=(\S+)', sh('dumpsys package com.google.android.webview')) or ['', '?'])[1])
 sh('logcat -c'); start()
 if NAME == '30': wait('One update is needed'); shot('old-webview'); log('ok   an old WebView gets the page that says what to update'); log('ALL RIGHT'); sys.exit(0)
 wait('Get my code on WhatsApp'); time.sleep(2); shot('first-start'); i = ident(); log('ok   opens and gives the phone an ID')
+if was: log('ok   installs over the old name and keeps the ID') if was == i else fail('the ID changed with the new name')
+s = ' '.join(e[0] or '' for e in screen()); log('ok   says Retail Edition') if 'Retail Edition' in s and 'Traders' not in s else fail('the old name is on the page')
 tap('^हिन्दी$|^हिंदी$|Hindi'); time.sleep(1); shot('hindi'); s = ' '.join(e[0] or '' for e in screen()); log('ok   Hindi') if re.search('[\u0900-\u097f]{4}', s) else fail('no Hindi'); tap('^English$')
 box = [e for e in screen() if e[1] == 'EditText']
 if box:

@@ -12,7 +12,7 @@ async function stop(b) { const c = child; await b.contexts()[0].pages()[0].evalu
 say(os.type() + ' ' + os.release() + ' ' + os.arch()); let id = '';
 try {
   let { b, p } = await start(); const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.waitForSelector('form.gate'); await sleep(2500); shot('1-first-start.png'); await p.screenshot({ path: path.join(pics, '2-page.png') });
-  ok('opens: ' + await p.title() + ', ' + await p.evaluate(() => PE.App.version + ', ' + PE.PF.device + ', ' + navigator.language)); id = await p.evaluate(() => PE.LIC.id); assert.match(id, /^[0-9A-Z]{5}-[0-9A-Z]{5}$/); ok('gives this computer an ID');
+  assert.match(await p.title(), /^Pearl ERP One Retail$/); ok('opens: ' + await p.title() + ', ' + await p.evaluate(() => PE.App.version + ', ' + PE.PF.device + ', ' + navigator.language)); id = await p.evaluate(() => PE.LIC.id); assert.match(id, /^[0-9A-Z]{5}-[0-9A-Z]{5}$/); ok('gives this computer an ID');
   await attempt('refuses a wrong code', async () => { await p.fill('[name=code]', 'ABCDEFGH'.repeat(16)); await p.click('form.gate .go'); return (await p.locator('.err').innerText()).slice(0, 90); });
   await attempt('changes to Hindi and back', async () => { await p.click('[data-lang=hi]'); await sleep(500); const h = await p.locator('h1').innerText(); await p.screenshot({ path: path.join(pics, '3-hindi.png') }); await p.click('[data-lang=en]'); await sleep(300); assert.match(h, /[\u0900-\u097f]/); return h; });
   await attempt('no way out to the internet', async () => { const r = await p.evaluate(() => fetch('https://github.com').then(() => 'open', () => 'blocked')); assert.equal(r, 'blocked'); });
