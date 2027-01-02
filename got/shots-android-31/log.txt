@@ -1,0 +1,14 @@
+Android 12
+ok   the old Traders file opens first
+Performing Streamed Install
+Success
+WebView 91.0.4472.114
+ok   opens and gives the phone an ID
+ok   installs over the old name and keeps the ID
+ok   says Retail Edition
+ok   Hindi
+ok   refuses a wrong code
+ok   the same ID after a restart
+     then in front: ResumedActivity: ActivityRecord{77ca702 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t17}
+ok   no crash
+ALL RIGHT

@@ -1,0 +1,14 @@
+Android 15
+ok   the old Traders file opens first
+Performing Streamed Install
+Success
+WebView 124.0.6367.219
+ok   opens and gives the phone an ID
+ok   installs over the old name and keeps the ID
+ok   says Retail Edition
+ok   Hindi
+ok   refuses a wrong code
+ok   the same ID after a restart
+     then in front: ResumedActivity=ActivityRecord{18a6fd5 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t12}
+ok   no crash
+ALL RIGHT

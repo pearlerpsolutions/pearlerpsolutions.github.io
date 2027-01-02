@@ -1,0 +1,21 @@
+Darwin 24.6.0 x64
+ok   opens: Pearl ERP One Retail, 2.0.1, Mac, en-GB
+ok   gives this computer an ID
+ok   refuses a wrong code: This code is not genuine, or a character in it has changed. Copy it again from the message
+ok   changes to Hindi and back: अपना कोड डालें
+ok   no way out to the internet
+ok   dates read day, month, year: 31/12/2026
+ok   backup of the day goes to Documents
+ok   makes a PDF of the page: 109792 bytes
+ok   copies the ID
+ok   saves a file where the person chooses: Check file.pdf
+ok   records are kept
+     clipboard {"types":["public.file-url","CorePasteboardFlavorType 0x6675726C","dyn.ah62d4rv4gu8y6y4grf0gn5xbrzw1gydcr7u1e3cytf2gn","NSFilenamesPboardType","dyn.ah62d4rv4gu8yc6durvwwaznwmuuha2pxsvw0e55bsmwca7d3sbwu","Apple URL pasteboard type"],"files":["/Users/runner/Documents/Pearl ERP One 2 Sent/Check bill.pdf"]}
+ok   sends a PDF to WhatsApp: file copied and the site opened
+     closed by itself in 0.4 s, code 0
+ok   the same ID and the records are there after a restart
+     closed by itself in 0.4 s, code 0
+     again 1: closed by itself in 0.2 s, code 0
+     again 2: closed by itself in 0.2 s, code 0
+     again 3: closed by itself in 0.2 s, code 0
+ALL RIGHT
